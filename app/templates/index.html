@@ -1,0 +1,295 @@
+{% extends 'base.html' %}
+{% block title %}Kairos Travel — Туристическое агентство{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section hero-video-bg">
+  <video class="hero-video" autoplay muted loop playsinline preload="none">
+    <source src="{{ url_for('static', filename='video/hero.mp4') }}" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-shapes"><span></span><span></span><span></span></div>
+  <div class="hero-content">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 col-md-12 mb-5 mb-lg-0">
+          <div class="hero-badge"><i class="fa fa-star"></i> Горящие туры и выгодные предложения</div>
+          <h1 class="hero-title">Ваш идеальный <span class="hl">момент</span> для путешествия</h1>
+          <p class="hero-subtitle">Kairos Travel — находим лучшие туры по выгодным ценам. Мечтаете об отдыхе? Мы сделаем всё за вас — от подбора отеля до трансфера.</p>
+          <div class="hero-buttons">
+            <a href="{{ url_for('tours.hot') }}" class="btn-accent-k">Горящие туры</a>
+            <a href="#callback" class="btn-outline-k">Бесплатная консультация</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><span class="num" data-count="{{ tours_count }}" data-suffix="">{{ tours_count }}</span><span class="lbl">Туров в каталоге</span></div>
+          </div>
+        </div>
+        <div class="col-lg-6 col-md-12">
+          <div class="search-widget">
+            <h3>Найти тур <span>онлайн</span></h3>
+            <p class="sub">Поиск по всем туроператорам — быстро и удобно</p>
+            <div class="tourvisor-area" id="tourvisor-module">
+              <i class="fa fa-search tv-icon"></i>
+              <p class="tv-text">Модуль поиска туров</p>
+              <a href="{{ url_for('tours.list_tours') }}" class="btn-primary-k mt-3" style="display:inline-block;">Смотреть все туры</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Горящие туры из БД -->
+<section class="tours-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-tag">Актуально сейчас</span>
+      <h2>Горящие <em>туры</em></h2>
+      <p>Лучшие предложения последней минуты со скидками до 50%</p>
+    </div>
+    {% if hot_tours %}
+    <div class="tours-carousel-wrap">
+      <button class="carousel-btn carousel-prev" id="toursPrev"><i class="fa fa-chevron-left"></i></button>
+      <div class="tours-carousel" id="toursCarousel">
+        {% for tour in hot_tours %}
+        <div class="tour-slide">
+          <div class="tour-card">
+            <div class="card-img">
+              <img src="{{ url_for('static', filename=tour.image_url) }}" alt="{{ tour.title }}">
+              <div class="card-badges">
+                {% if tour.is_hot %}<span class="badge-hot">Горящий</span>{% endif %}
+                {% if tour.discount %}<span class="badge-sale">−{{ tour.discount }}%</span>{% endif %}
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="country"><i class="fa fa-map-marker"></i> {{ tour.country }} · {{ tour.city }}</div>
+              <h4>{{ tour.title }}</h4>
+              <div class="tour-meta">
+                <span><i class="fa fa-calendar"></i> {{ tour.nights }} ночей</span>
+                <span><i class="fa fa-tag"></i> {{ tour.category.name }}</span>
+              </div>
+              <div class="price-row">
+                <div>
+                  <span class="price">от {{ '{:,}'.format(tour.price).replace(',', ' ') }} ₽</span>
+                  <span class="price-label">с человека</span>
+                </div>
+                <a href="{{ url_for('tours.detail', tour_id=tour.id) }}" class="btn-primary-k" style="padding:10px 20px;font-size:12px;">Подробнее</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <button class="carousel-btn carousel-next" id="toursNext"><i class="fa fa-chevron-right"></i></button>
+    </div>
+    <div class="text-center mt-2">
+      <a href="{{ url_for('tours.hot') }}" class="btn-outline-primary-k">Все горящие туры</a>
+    </div>
+    {% else %}
+    <p class="text-center text-muted py-4">Горящих туров пока нет. <a href="{{ url_for('tours.list_tours') }}">Смотреть все туры</a></p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Как мы работаем -->
+<section class="howto-section">
+  <div class="container">
+    <i class="fa fa-rocket howto-icon-top"></i>
+    <h2 class="howto-title">Быстрое и удобное<br>бронирование туров онлайн</h2>
+    <div class="howto-row">
+      <div class="howto-step"><div class="howto-num">1</div><h5>Выбрать направление</h5><p>Укажите страну, даты и состав туристов</p></div>
+      <div class="howto-arrow"></div>
+      <div class="howto-step"><div class="howto-num">2</div><h5>Оставить заявку</h5><p>Заполните форму или позвоните нам</p></div>
+      <div class="howto-arrow"></div>
+      <div class="howto-step"><div class="howto-num">3</div><h5>Получить подборку</h5><p>Менеджер пришлёт варианты за 2 часа</p></div>
+    </div>
+    <div class="howto-row">
+      <div class="howto-step"><div class="howto-num">5</div><h5>Отдыхать!</h5><p>Собрать чемодан и наслаждаться путешествием</p></div>
+      <div class="howto-arrow"></div>
+      <div class="howto-step"><div class="howto-num">4</div><h5>Оплатить и получить документы</h5><p>Вносите оплату, получаете полный пакет документов</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Направления -->
+<section class="dest-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-tag">Популярные направления</span>
+      <h2>Минимальные <em>цены</em> на туры</h2>
+      <p>Актуальные предложения — цены уточняйте у менеджера</p>
+    </div>
+    <div class="dest-grid">
+      <div class="dest-card dest-russia">
+        <img src="{{ url_for('static', filename='images/dest/russia.jpg') }}" alt="Россия" onerror="this.style.display='none'">
+        <div class="dest-card-body"><h4>Россия</h4><div class="from">от Москвы</div><div class="price">от 18 500 ₽</div></div>
+      </div>
+      <div class="dest-card dest-sochi">
+        <img src="{{ url_for('static', filename='images/dest/sochi.jpg') }}" alt="Сочи" onerror="this.style.display='none'">
+        <div class="dest-card-body"><h4>Сочи</h4><div class="from">от Москвы</div><div class="price">от 22 400 ₽</div></div>
+      </div>
+      <div class="dest-card dest-turkey">
+        <img src="{{ url_for('static', filename='images/dest/turkey.jpg') }}" alt="Турция" onerror="this.style.display='none'">
+        <div class="dest-card-body"><h4>Турция</h4><div class="from">от Москвы</div><div class="price">от 39 900 ₽</div></div>
+      </div>
+      <div class="dest-card dest-alanya">
+        <img src="{{ url_for('static', filename='images/dest/alanya.jpg') }}" alt="Аланья" onerror="this.style.display='none'">
+        <div class="dest-card-body"><h4>Аланья</h4><div class="from">от Москвы</div><div class="price">от 42 200 ₽</div></div>
+      </div>
+      <div class="dest-card dest-abkhazia">
+        <img src="{{ url_for('static', filename='images/dest/abkhazia.jpg') }}" alt="Абхазия" onerror="this.style.display='none'">
+        <div class="dest-card-body"><h4>Абхазия</h4><div class="from">от Москвы</div><div class="price">от 16 900 ₽</div></div>
+      </div>
+      <div class="dest-card dest-azerbaijan">
+        <img src="{{ url_for('static', filename='images/dest/azerbaijan.jpg') }}" alt="Азербайджан" onerror="this.style.display='none'">
+        <div class="dest-card-body"><h4>Азербайджан</h4><div class="from">от Москвы</div><div class="price">от 28 700 ₽</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- О нас -->
+<section class="about-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-5 mb-5 mb-lg-0">
+        <div class="about-img-wrap">
+          <img src="{{ url_for('static', filename='images/about-1-570x350.jpg') }}" alt="Kairos Travel офис" class="about-img-main">
+          <div class="about-float-badge">
+            <span class="num" data-count="9">9</span>
+            <span class="txt">лет на<br>рынке</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="about-text">
+          <span class="section-tag">О компании</span>
+          <h2>Kairos Travel — <em>ваш надёжный</em> партнёр в путешествиях</h2>
+          <p>Kairos Travel — туристическое агентство. Подберём тур под любой бюджет и запрос: пляжный отдых, экскурсии, семейные поездки и многое другое.</p>
+          <ul class="about-checklist">
+            <li>Подбор тура под любой бюджет и запрос</li>
+            <li>Оформление виз и страховок</li>
+            <li>Работаем по договору — ваши деньги защищены</li>
+            <li>Поддержка менеджера до, во время и после поездки</li>
+          </ul>
+          <div class="mt-4">
+            <a href="{{ url_for('main.about') }}" class="btn-primary-k">Подробнее о нас</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Отзывы из БД -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-tag">Отзывы</span>
+      <h2>Что говорят <em>наши туристы</em></h2>
+      <p>Отзывы наших клиентов</p>
+    </div>
+    <div class="row">
+      {% if reviews %}
+        {% for review in reviews %}
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="testimonial-card">
+            <div class="t-quote">"</div>
+            <div class="t-stars">{% for i in range(review.rating) %}★{% endfor %}{% for i in range(5 - review.rating) %}☆{% endfor %}</div>
+            <p>{{ review.text }}</p>
+            <div class="t-author">
+              <div class="t-avatar">{{ review.user.username[0].upper() }}</div>
+              <div>
+                <h5>{{ review.user.username }}</h5>
+                <span>{{ review.tour.title }}, {{ review.created_at.strftime('%B %Y') }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="testimonial-card"><div class="t-quote">"</div><div class="t-stars">★★★★★</div><p>Отличное агентство! Помогли подобрать тур в Турцию буквально за день.</p><div class="t-author"><div class="t-avatar">А</div><div><h5>Анна Смирнова</h5><span>Турция, июль 2024</span></div></div></div>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="testimonial-card"><div class="t-quote">"</div><div class="t-stars">★★★★★</div><p>Ездили семьёй с двумя детьми в Египет. Менеджер была на связи 24/7.</p><div class="t-author"><div class="t-avatar">М</div><div><h5>Михаил Петров</h5><span>Египет, август 2024</span></div></div></div>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="testimonial-card"><div class="t-quote">"</div><div class="t-stars">★★★★★</div><p>Уже третий год подряд покупаю туры только здесь. Цены реально ниже!</p><div class="t-author"><div class="t-avatar">Е</div><div><h5>Елена Кузнецова</h5><span>ОАЭ, март 2025</span></div></div></div>
+        </div>
+      {% endif %}
+    </div>
+    <div class="text-center mt-3">
+      <a href="{{ url_for('main.reviews') }}" class="btn-outline-primary-k">Все отзывы</a>
+    </div>
+  </div>
+</section>
+
+<!-- Форма подбора тура (lead-магнит) -->
+<section class="lead-section" id="callback">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-5 mb-lg-0">
+        <div class="lead-text">
+          <span class="section-tag" style="background:rgba(245,166,35,0.2);color:var(--accent);">Бесплатно</span>
+          <h2>Подберём <span>лучшие отели</span><br>под ваш бюджет</h2>
+          <p>Заполните форму — и наш менеджер составит персональную подборку лучших вариантов отдыха специально для вас.</p>
+          <ul class="lead-checklist">
+            <li><i class="fa fa-check-circle"></i> Анализ цен по 50+ туроператорам</li>
+            <li><i class="fa fa-check-circle"></i> Подборка за 2 часа</li>
+            <li><i class="fa fa-check-circle"></i> Учитываем дату, бюджет и состав туристов</li>
+            <li><i class="fa fa-check-circle"></i> Без предоплаты и обязательств</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="lead-form-card">
+          <h3>Получить подборку туров</h3>
+          <form class="kairos-form" method="post" action="{{ url_for('main.callback') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="text" name="name" class="form-control" placeholder="Ваше имя" required>
+            <input type="tel" name="phone" class="form-control" placeholder="Номер телефона *" required>
+            <input type="text" name="destination" class="form-control" placeholder="Куда хотите поехать?">
+            <input type="text" name="budget" class="form-control" placeholder="Примерный бюджет (на человека)">
+            <div class="form-consent">
+              <label><input type="checkbox" name="consent" required> Я даю согласие на обработку персональных данных</label>
+            </div>
+            <button type="submit" class="btn-accent-k w-100">Получить подборку бесплатно</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Карта -->
+<section class="map-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-tag">Мы в Иркутске</span>
+      <h2>Как нас <em>найти</em></h2>
+    </div>
+    <div class="row align-items-stretch">
+      <div class="col-lg-4 mb-4 mb-lg-0">
+        <div class="map-contact-card">
+          <div class="map-contact-item"><div class="map-contact-icon"><i class="fa fa-map-marker"></i></div><div><div class="map-contact-label">Адрес</div><div class="map-contact-value">Иркутск, ул. Ленина, 1</div></div></div>
+          <div class="map-contact-item"><div class="map-contact-icon"><i class="fa fa-phone"></i></div><div><div class="map-contact-label">Телефон</div><div class="map-contact-value"><a href="tel:+79990000000">+7 (999) 000-00-00</a></div></div></div>
+          <div class="map-contact-item"><div class="map-contact-icon"><i class="fa fa-clock-o"></i></div><div><div class="map-contact-label">Режим работы</div><div class="map-contact-value">Пн–Сб: 10:00–20:00</div></div></div>
+          <div class="map-contact-btns">
+            <a href="tel:+79990000000" class="btn-primary-k" style="font-size:13px;padding:10px 20px;"><i class="fa fa-phone" style="margin-right:6px;"></i>Позвонить</a>
+            <a href="{{ url_for('main.contacts') }}" class="btn-outline-primary-k" style="font-size:13px;padding:10px 20px;">Подробнее</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="map-embed">
+          <iframe src="https://yandex.ru/map-widget/v1/?ll=104.2964%2C52.2973&z=14" width="100%" height="420" frameborder="0" allowfullscreen="true" style="border:0;border-radius:12px;display:block;"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

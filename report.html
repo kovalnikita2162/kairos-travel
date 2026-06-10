@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Отчёт по учебной практике — Kairos Travel</title>
+<style>
+/* ======================================================
+   АКАДЕМИЧЕСКОЕ ОФОРМЛЕНИЕ  — ГОСТ 7.32 / ИГУ ИМИТ
+   Times New Roman 14pt · А4 · Поля: Л30 П15 В20 Н20
+====================================================== */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { background: #c8c8c8; }
+
+body {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 14pt;
+  line-height: 1.5;
+  color: #000;
+  background: #c8c8c8;
+  counter-reset: page-cnt 0;
+}
+
+/* --- Страница А4 --- */
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 8mm auto;
+  padding: 20mm 15mm 25mm 30mm;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  position: relative;
+  counter-increment: page-cnt;
+}
+
+/* Номер страницы — внизу по центру (кроме титула) */
+.page:not(.cover):not(.toc)::after {
+  content: counter(page-cnt);
+  position: absolute;
+  bottom: 10mm;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 12pt;
+  font-family: "Times New Roman", Times, serif;
+}
+
+@media print {
+  html, body { background: #fff; }
+  .page {
+    margin: 0;
+    box-shadow: none;
+    width: 210mm;
+    min-height: 0;
+    page-break-after: always;
+  }
+  .page:not(.cover):not(.toc)::after {
+    position: fixed;
+    bottom: 10mm;
+  }
+}
+
+/* ============================================================
+   ТИТУЛЬНЫЙ ЛИСТ
+============================================================ */
+.cover {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(297mm - 40mm);
+}
+
+.cover-ministry {
+  text-align: center;
+  font-size: 12pt;
+  line-height: 1.5;
+  margin-bottom: 3mm;
+}
+
+.cover-univ {
+  text-align: center;
+  font-size: 13pt;
+  font-weight: bold;
+  line-height: 1.5;
+  margin-bottom: 1mm;
+}
+
+.cover-abbrev {
+  text-align: center;
+  font-size: 12pt;
+  margin-bottom: 5mm;
+}
+
+.cover-hr { border: none; border-top: 1px solid #000; margin: 0 0 4mm; }
+
+.cover-faculty {
+  text-align: center;
+  font-size: 12pt;
+  line-height: 1.5;
+  margin-bottom: 25mm;
+}
+
+.cover-doctype {
+  text-align: center;
+  font-size: 16pt;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 4mm;
+}
+
+.cover-theme {
+  text-align: center;
+  font-size: 14pt;
+  font-weight: bold;
+  text-transform: uppercase;
+  line-height: 1.5;
+  margin-bottom: 25mm;
+}
+
+.cover-sigblock {
+  margin-left: auto;
+  width: 115mm;
+  font-size: 13pt;
+}
+
+.cover-sigrow {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 3pt;
+  min-height: 22pt;
+}
+
+.cover-siglabel {
+  white-space: nowrap;
+  padding-right: 4mm;
+}
+
+.cover-sigline {
+  flex: 1;
+  border-bottom: 1px solid #000;
+  min-width: 40mm;
+}
+
+.cover-gap { height: 8mm; }
+
+.cover-cityyr {
+  text-align: center;
+  font-size: 14pt;
+  font-weight: bold;
+  margin-top: auto;
+  padding-top: 15mm;
+}
+
+/* ============================================================
+   СОДЕРЖАНИЕ
+============================================================ */
+.toc-heading {
+  font-size: 14pt;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 14pt;
+}
+
+.toc-row {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 8pt;
+  font-size: 13pt;
+  line-height: 1.4;
+}
+
+.toc-text { white-space: nowrap; }
+
+.toc-dots {
+  flex: 1;
+  border-bottom: 1px dotted #000;
+  margin: 0 4pt 3pt;
+  min-width: 15pt;
+}
+
+.toc-pg { white-space: nowrap; }
+
+.toc-row.sub1 { padding-left: 16pt; font-size: 13pt; }
+.toc-row.sub2 { padding-left: 32pt; font-size: 12pt; }
+
+/* ============================================================
+   ЗАГОЛОВКИ
+============================================================ */
+
+/* Заголовок главы — по центру, жирный, ЗАГЛАВНЫЕ */
+h1 {
+  font-size: 14pt;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0 0 12pt;
+  line-height: 1.5;
+  page-break-after: avoid;
+}
+
+/* Первый h1 на странице — без верхнего отступа */
+.page > h1:first-child { margin-top: 0; }
+.page > h1:not(:first-child) { margin-top: 20pt; }
+
+/* Заголовок раздела — жирный, с красной строки */
+h2 {
+  font-size: 14pt;
+  font-weight: bold;
+  text-align: left;
+  margin: 16pt 0 8pt;
+  line-height: 1.5;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-size: 14pt;
+  font-weight: bold;
+  text-align: left;
+  margin: 12pt 0 6pt;
+  line-height: 1.5;
+  page-break-after: avoid;
+}
+
+/* ============================================================
+   ОСНОВНОЙ ТЕКСТ
+============================================================ */
+p {
+  text-indent: 1.25cm;
+  text-align: justify;
+  line-height: 1.5;
+  margin-bottom: 6pt;
+}
+
+p.no-indent { text-indent: 0; }
+p.center    { text-align: center; text-indent: 0; }
+
+ul, ol {
+  margin: 4pt 0 8pt 1.25cm;
+  padding-left: 0.8cm;
+}
+
+ul li, ol li {
+  line-height: 1.5;
+  margin-bottom: 4pt;
+  text-align: justify;
+}
+
+code {
+  font-family: "Courier New", monospace;
+  font-size: 11pt;
+  background: #f0f0f0;
+  padding: 0 2pt;
+}
+
+sup { font-size: 9pt; }
+
+/* ============================================================
+   ЛИСТИНГИ
+============================================================ */
+.listing-cap {
+  text-align: center;
+  font-size: 13pt;
+  margin: 10pt 0 3pt;
+  font-style: italic;
+}
+
+pre {
+  font-family: "Courier New", monospace;
+  font-size: 9.5pt;
+  line-height: 1.4;
+  background: #f8f8f8;
+  border: 1px solid #bbb;
+  border-left: 3px solid #444;
+  padding: 8pt 10pt;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 2pt 0 10pt;
+  page-break-inside: avoid;
+}
+
+/* ============================================================
+   ТАБЛИЦЫ
+============================================================ */
+.tbl-label {
+  font-size: 13pt;
+  text-align: right;
+  margin: 10pt 0 0;
+}
+
+.tbl-title {
+  font-size: 13pt;
+  text-align: center;
+  font-weight: bold;
+  margin: 0 0 4pt;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12pt;
+  margin-bottom: 8pt;
+  page-break-inside: avoid;
+}
+
+th, td {
+  border: 1px solid #000;
+  padding: 4pt 7pt;
+  vertical-align: top;
+  line-height: 1.4;
+}
+
+th { background: #e8e8e8; font-weight: bold; text-align: center; }
+td { text-align: left; }
+
+/* ============================================================
+   СПИСОК ИСТОЧНИКОВ
+============================================================ */
+.sources ol {
+  padding-left: 1.6cm;
+}
+
+.sources li {
+  text-align: justify;
+  line-height: 1.5;
+  margin-bottom: 8pt;
+  font-size: 13pt;
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== ТИТУЛЬНЫЙ ЛИСТ ==================== -->
+<div class="page cover">
+  <div class="cover-ministry">
+    Министерство науки и высшего образования Российской Федерации<br>
+    Федеральное государственное бюджетное образовательное учреждение высшего образования
+  </div>
+  <div class="cover-univ">«Иркутский государственный университет»</div>
+  <div class="cover-abbrev">(ФГБОУ ВО «ИГУ»)</div>
+  <hr class="cover-hr">
+  <div class="cover-faculty">
+    Институт математики и информационных технологий<br>
+    Кафедра алгебраических и информационных систем
+  </div>
+
+  <div class="cover-doctype">Отчёт</div>
+  <div class="cover-theme">
+    по учебной (ознакомительной) практике<br>
+    «Разработка веб-приложения Kairos Travel»
+  </div>
+
+  <div class="cover-sigblock">
+    <div class="cover-sigrow">
+      <span class="cover-siglabel">Студенты 2 курса очного отделения</span>
+    </div>
+    <div class="cover-sigrow">
+      <span class="cover-siglabel">Группа 02262</span>
+    </div>
+    <div class="cover-gap"></div>
+    <div class="cover-sigrow">
+      <span class="cover-siglabel">Радаев Никита</span>
+      <span class="cover-sigline"></span>
+    </div>
+    <div class="cover-sigrow">
+      <span class="cover-siglabel">Ковальчук Никита</span>
+      <span class="cover-sigline"></span>
+    </div>
+    <div class="cover-gap"></div>
+    <div class="cover-sigrow">
+      <span class="cover-siglabel">Руководители:</span>
+    </div>
+    <div class="cover-sigrow">
+      <span class="cover-siglabel">к.ф.-м.н., доцент&nbsp;&nbsp;Зинченко А.&nbsp;С.</span>
+      <span class="cover-sigline"></span>
+    </div>
+    <div class="cover-sigrow">
+      <span class="cover-siglabel">к.ф.-м.н., доцент&nbsp;&nbsp;Рябец Л.&nbsp;В.</span>
+      <span class="cover-sigline"></span>
+    </div>
+  </div>
+
+  <div class="cover-cityyr">Иркутск, 2025</div>
+</div>
+
+<!-- ==================== СОДЕРЖАНИЕ ==================== -->
+<div class="page toc">
+  <div class="toc-heading">Содержание</div>
+
+  <div class="toc-row">
+    <span class="toc-text">Введение</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">3</span>
+  </div>
+
+  <div class="toc-row">
+    <span class="toc-text">Глава 1. Исследование предметной области</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">5</span>
+  </div>
+  <div class="toc-row sub1">
+    <span class="toc-text">1.1. Описание предметной области</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">5</span>
+  </div>
+  <div class="toc-row sub1">
+    <span class="toc-text">1.2. Постановка задачи</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">7</span>
+  </div>
+
+  <div class="toc-row">
+    <span class="toc-text">Глава 2. Обзор технологий разработки</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">9</span>
+  </div>
+  <div class="toc-row sub1">
+    <span class="toc-text">2.1. Язык программирования Python</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">9</span>
+  </div>
+  <div class="toc-row sub1">
+    <span class="toc-text">2.2. Веб-фреймворк Flask</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">10</span>
+  </div>
+  <div class="toc-row sub1">
+    <span class="toc-text">2.3. SQLAlchemy — объектно-реляционный маппер</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">12</span>
+  </div>
+  <div class="toc-row sub1">
+    <span class="toc-text">2.4. Flask-Login и Flask-WTF</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">13</span>
+  </div>
+  <div class="toc-row sub1">
+    <span class="toc-text">2.5. Шаблонизатор Jinja2 и фреймворк Bootstrap 4</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">14</span>
+  </div>
+
+  <div class="toc-row">
+    <span class="toc-text">Глава 3. Описание реализации проекта</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">16</span>
+  </div>
+  <div class="toc-row sub1">
+    <span class="toc-text">3.1. Архитектура приложения</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">16</span>
+  </div>
+  <div class="toc-row sub1">
+    <span class="toc-text">3.2. Проектирование базы данных и модели ORM</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">18</span>
+  </div>
+  <div class="toc-row sub1">
+    <span class="toc-text">3.3. Аутентификация и управление доступом</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">21</span>
+  </div>
+  <div class="toc-row sub1">
+    <span class="toc-text">3.4. Маршруты и шаблоны</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">24</span>
+  </div>
+  <div class="toc-row sub1">
+    <span class="toc-text">3.5. Панель администратора</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">27</span>
+  </div>
+  <div class="toc-row sub1">
+    <span class="toc-text">3.6. REST API</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">29</span>
+  </div>
+
+  <div class="toc-row">
+    <span class="toc-text">Заключение</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">33</span>
+  </div>
+  <div class="toc-row">
+    <span class="toc-text">Список источников</span>
+    <span class="toc-dots"></span>
+    <span class="toc-pg">34</span>
+  </div>
+</div>
+
+<!-- ==================== ВВЕДЕНИЕ ==================== -->
+<div class="page">
+  <h1>Введение</h1>
+
+  <p>В условиях активной цифровизации современного бизнеса туристические агентства всё активнее переходят от традиционного очного обслуживания клиентов к онлайн-форматам взаимодействия. По данным аналитических исследований рынка, доля онлайн-бронирований туристических продуктов ежегодно возрастает, а клиенты предпочитают самостоятельно изучать предложения, сравнивать цены и оформлять заявки без посещения офиса. В этих условиях наличие современного, удобного и функционального веб-приложения становится конкурентным преимуществом для любого туристического агентства.<sup>[1]</sup></p>
+
+  <p>Вместе с тем многие небольшие агентства по-прежнему не располагают собственными цифровыми инструментами для управления каталогом туров, приёма и обработки заявок от клиентов. Это приводит к потере потенциальных клиентов, избыточной нагрузке на менеджеров и снижению общей эффективности работы.</p>
+
+  <p>Разработка веб-приложений с использованием современных Python-фреймворков является одним из ключевых направлений подготовки специалистов в области информационных технологий. Изучение полного цикла создания веб-сервиса — от проектирования базы данных до реализации REST API — формирует комплексные профессиональные компетенции.</p>
+
+  <p><strong>Цель работы</strong> — разработать полнофункциональное веб-приложение для туристического агентства «Kairos Travel», позволяющее пользователям просматривать каталог туров, оформлять бронирования и управлять своими заявками, а администраторам — управлять содержимым сайта через удобную панель управления.</p>
+
+  <p>Для достижения поставленной цели были сформулированы следующие <strong>задачи</strong>:</p>
+
+  <ol>
+    <li>изучить технологии веб-разработки на языке Python: фреймворк Flask, ORM SQLAlchemy, инструменты Flask-Login и Flask-WTF;</li>
+    <li>спроектировать реляционную базу данных, отражающую предметную область туристического агентства;</li>
+    <li>реализовать систему аутентификации пользователей с хешированием паролей и разграничением прав доступа по ролям;</li>
+    <li>разработать маршруты приложения и HTML-шаблоны с использованием шаблонизатора Jinja2;</li>
+    <li>создать панель администратора для управления турами и бронированиями;</li>
+    <li>реализовать REST API с поддержкой методов GET, POST, PUT, DELETE и корректной обработкой ошибок;</li>
+    <li>протестировать приложение по основным сценариям использования и оформить отчётную документацию.</li>
+  </ol>
+
+  <p>Практическая значимость работы состоит в том, что разработанное приложение может быть использовано как основа для реального веб-сервиса туристического агентства после расширения функциональности и перевода на производственную базу данных.</p>
+
+  <p>Отчёт состоит из введения, трёх глав, заключения и списка источников. В первой главе описывается предметная область и формулируются требования к системе. Во второй главе представлен обзор используемых технологий. Третья глава содержит подробное описание реализации всех компонентов приложения.</p>
+</div>
+
+<!-- ==================== ГЛАВА 1 ==================== -->
+<div class="page">
+  <h1>Глава 1. Исследование предметной области</h1>
+
+  <h2>1.1. Описание предметной области</h2>
+
+  <p>Туристическое агентство — это организация, осуществляющая посредническую деятельность по реализации туристических продуктов, созданных туроператорами. Основные функции агентства включают консультирование клиентов по направлениям и условиям отдыха, подбор туров в соответствии с предпочтениями и бюджетом, оформление договоров и сопутствующих документов (страховок, виз), а также сопровождение клиентов на этапе подготовки к поездке.<sup>[2]</sup></p>
+
+  <p>В рамках данной работы моделируется процесс взаимодействия клиентов с туристическим агентством через веб-интерфейс. Ключевыми сущностями предметной области являются следующие объекты.</p>
+
+  <p><strong>Тур</strong> — основная единица каталога, предлагаемая агентством. Тур характеризуется страной и городом назначения, количеством ночей, ценой за одного человека, категорией отдыха (горящий, семейный, Россия, корпоративный и др.), а также признаком «горящего» предложения, подразумевающим скидку ограниченного срока действия.</p>
+
+  <p><strong>Категория</strong> — классификационный признак, позволяющий группировать туры по тематике и облегчающий поиск для клиента.</p>
+
+  <p><strong>Пользователь</strong> — зарегистрированный клиент системы. Система предусматривает две роли: обычный пользователь, имеющий доступ к каталогу туров, личному кабинету и функции бронирования, и администратор, наделённый правами управления всем содержимым сайта.</p>
+
+  <p><strong>Бронирование</strong> — заявка пользователя на конкретный тур с указанием числа участников. Бронирование имеет статус жизненного цикла: «ожидает подтверждения», «подтверждено», «отменено».</p>
+
+  <p><strong>Отзыв</strong> — оценка и текстовый комментарий пользователя, оставленные после взаимодействия с конкретным туром. Каждый пользователь может оставить не более одного отзыва на каждый тур.</p>
+
+  <p><strong>Избранное</strong> — персональный список туров, сохранённых пользователем для последующего просмотра.</p>
+
+  <p>Процесс работы с системой включает следующие основные сценарии использования:</p>
+
+  <ol>
+    <li><strong>Просмотр каталога</strong> — незарегистрированный посетитель может просматривать все туры с фильтрацией по категориям;</li>
+    <li><strong>Регистрация и вход</strong> — создание аккаунта и авторизация в системе;</li>
+    <li><strong>Бронирование тура</strong> — оформление заявки с указанием количества участников; система автоматически рассчитывает итоговую стоимость;</li>
+    <li><strong>Управление бронированиями</strong> — просмотр статуса заявок и отмена бронирований со статусом «ожидает»;</li>
+    <li><strong>Оставление отзыва</strong> — добавление текстового отзыва и числовой оценки тура;</li>
+    <li><strong>Управление избранным</strong> — добавление и удаление туров из личного списка избранного;</li>
+    <li><strong>Администрирование</strong> — добавление, редактирование и удаление туров, подтверждение и отмена бронирований через панель управления.</li>
+  </ol>
+
+  <h2>1.2. Постановка задачи</h2>
+
+  <p>На основе анализа предметной области были сформулированы следующие требования к разрабатываемой системе.</p>
+
+  <p><strong>Функциональные требования:</strong></p>
+
+  <div class="tbl-label">Таблица 1</div>
+  <div class="tbl-title">Функциональные требования к системе</div>
+  <table>
+    <tr><th>№</th><th>Требование</th><th>Приоритет</th></tr>
+    <tr><td>1</td><td>Отображение каталога туров с фильтрацией по категориям</td><td>Высокий</td></tr>
+    <tr><td>2</td><td>Страница детального просмотра тура с описанием и отзывами</td><td>Высокий</td></tr>
+    <tr><td>3</td><td>Регистрация нового пользователя с валидацией email и уникальности имени</td><td>Высокий</td></tr>
+    <tr><td>4</td><td>Аутентификация пользователей по email и паролю</td><td>Высокий</td></tr>
+    <tr><td>5</td><td>Личный кабинет с историей бронирований и избранным</td><td>Высокий</td></tr>
+    <tr><td>6</td><td>Оформление бронирования с расчётом итоговой стоимости</td><td>Высокий</td></tr>
+    <tr><td>7</td><td>Добавление и удаление туров из избранного</td><td>Средний</td></tr>
+    <tr><td>8</td><td>Добавление отзыва к туру (один отзыв от одного пользователя)</td><td>Средний</td></tr>
+    <tr><td>9</td><td>Панель администратора: CRUD-операции с турами</td><td>Высокий</td></tr>
+    <tr><td>10</td><td>Панель администратора: управление статусами бронирований</td><td>Высокий</td></tr>
+    <tr><td>11</td><td>REST API для получения и изменения данных в формате JSON</td><td>Средний</td></tr>
+  </table>
+
+  <p><strong>Нефункциональные требования:</strong></p>
+  <ul>
+    <li>хранение паролей в хешированном виде (исключение хранения в открытом виде);</li>
+    <li>защита форм от атак межсайтовой подделки запроса (CSRF);</li>
+    <li>разграничение доступа: пользователь не может получить доступ к данным другого пользователя или к панели администратора;</li>
+    <li>адаптивный дизайн интерфейса, корректно отображающийся на мобильных устройствах;</li>
+    <li>обработка типовых HTTP-ошибок с отображением пользовательских страниц 404, 403, 500;</li>
+    <li>кодовая база должна быть разделена на независимые модули без дублирования логики.</li>
+  </ul>
+</div>
+
+<!-- ==================== ГЛАВА 2 ==================== -->
+<div class="page">
+  <h1>Глава 2. Обзор технологий разработки</h1>
+
+  <h2>2.1. Язык программирования Python</h2>
+
+  <p>Python — высокоуровневый язык программирования общего назначения с динамической типизацией и интерпретируемой моделью выполнения. Разработан Гвидо ван Россумом и впервые опубликован в 1991 году. Язык построен на принципах читаемости кода, выразительности и минимализма синтаксических конструкций, что существенно снижает порог вхождения и ускоряет разработку.<sup>[3]</sup></p>
+
+  <p>В контексте веб-разработки Python обладает рядом практических преимуществ. Обширная стандартная библиотека и развитая экосистема пакетов позволяют быстро подключить готовые решения для работы с базами данных, аутентификацией, сериализацией данных и прочими задачами. Благодаря популярности языка в области веб-разработки существуют зрелые и хорошо документированные фреймворки — Django, Flask, FastAPI.</p>
+
+  <p>В данном проекте используется Python версии 3.11. Управление зависимостями осуществляется через пакетный менеджер pip с фиксацией версий в файле <code>requirements.txt</code>. Для изоляции окружения применяется виртуальное окружение venv, что исключает конфликты версий библиотек между проектами.</p>
+
+  <h2>2.2. Веб-фреймворк Flask</h2>
+
+  <p>Flask — лёгкий веб-фреймворк для Python, созданный Армином Ронахером в 2010 году. Основан на двух библиотеках: Werkzeug (WSGI-утилиты и маршрутизация) и Jinja2 (шаблонизатор). Flask относится к категории «микрофреймворков» — он намеренно не включает встроенные решения для работы с базами данных, аутентификации или валидации форм, предоставляя разработчику свободу выбора соответствующих расширений.<sup>[4]</sup></p>
+
+  <p>Ключевыми особенностями Flask, определившими его выбор для данного проекта, являются:</p>
+  <ul>
+    <li><strong>минималистичность</strong> — небольшой объём обязательного кода для запуска приложения;</li>
+    <li><strong>Blueprint-система</strong> — механизм разделения приложения на независимые модули-«чертежи», каждый из которых регистрирует собственные маршруты и шаблоны;</li>
+    <li><strong>Application Factory</strong> — паттерн создания экземпляра приложения через фабричную функцию, обеспечивающий гибкость конфигурации и упрощающий тестирование;</li>
+    <li><strong>встроенный сервер разработки</strong> с автоматической перезагрузкой при изменении файлов;</li>
+    <li><strong>обширная экосистема расширений</strong>: Flask-SQLAlchemy, Flask-Login, Flask-WTF, Flask-Migrate и другие.</li>
+  </ul>
+
+  <p>Архитектура Flask следует шаблону MVC (Model–View–Controller), где модели реализуются через SQLAlchemy, представления — через функции-обработчики маршрутов, а контроллером служит система маршрутизации Werkzeug. Декоратор <code>@app.route()</code> связывает URL-адреса с функциями-обработчиками.</p>
+
+  <div class="listing-cap">Листинг 1 — Минимальное Flask-приложение</div>
+  <pre>from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def index():
+    return 'Hello, World!'
+
+if __name__ == '__main__':
+    app.run(debug=True)</pre>
+
+  <p>В реальных проектах вместо такого минималистичного подхода применяется паттерн Application Factory, описанный в главе 3 данного отчёта.</p>
+
+  <h2>2.3. SQLAlchemy — объектно-реляционный маппер</h2>
+
+  <p>SQLAlchemy — наиболее распространённая библиотека для работы с реляционными базами данных на языке Python. Предоставляет два уровня взаимодействия: низкоуровневый SQL Expression Language (конструирование SQL-запросов программными средствами) и высокоуровневый ORM (Object-Relational Mapping), позволяющий работать с таблицами базы данных как с классами Python.<sup>[5]</sup></p>
+
+  <p>ORM-подход имеет существенные преимущества перед написанием сырых SQL-запросов:</p>
+  <ul>
+    <li><strong>безопасность</strong> — автоматическая защита от SQL-инъекций за счёт параметризованных запросов;</li>
+    <li><strong>переносимость</strong> — смена СУБД (с SQLite на PostgreSQL, MySQL и др.) не требует переписывания кода моделей;</li>
+    <li><strong>выразительность</strong> — запросы записываются в виде Python-выражений, что повышает читаемость кода;</li>
+    <li><strong>управление сессиями</strong> — SQLAlchemy автоматически отслеживает изменения объектов и генерирует соответствующие SQL-команды при фиксации транзакции.</li>
+  </ul>
+
+  <p>В проекте используется расширение Flask-SQLAlchemy, интегрирующее SQLAlchemy с жизненным циклом Flask-приложения и предоставляющее удобный объект <code>db</code> для объявления моделей и выполнения запросов. В качестве СУБД используется SQLite — файловая база данных, не требующая отдельного сервера и идеально подходящая для разработки и учебных проектов.</p>
+
+  <h2>2.4. Flask-Login и Flask-WTF</h2>
+
+  <p><strong>Flask-Login</strong> — расширение для управления сессиями пользователей в Flask-приложениях. Обеспечивает сохранение состояния аутентификации между запросами, предоставляет декоратор <code>@login_required</code> для защиты маршрутов, а также объект <code>current_user</code>, доступный как в коде представлений, так и в шаблонах Jinja2.<sup>[6]</sup></p>
+
+  <p>Принцип работы: при успешной аутентификации Flask-Login записывает идентификатор пользователя в подписанный cookie сессии. При каждом последующем запросе расширение считывает этот идентификатор и загружает объект пользователя из базы данных через функцию <code>user_loader</code>.</p>
+
+  <p><strong>Flask-WTF</strong> — расширение, интегрирующее библиотеку WTForms с Flask. Предоставляет инструменты для создания и валидации HTML-форм на стороне сервера, а также встроенную защиту от CSRF-атак (Cross-Site Request Forgery — межсайтовая подделка запроса).<sup>[7]</sup></p>
+
+  <p>Механизм CSRF-защиты: при каждом рендеринге формы генерируется уникальный токен, привязанный к сессии пользователя. Токен встраивается в форму как скрытое поле. При отправке формы сервер проверяет токен; если он отсутствует или не совпадает, запрос отклоняется с кодом 400. Это исключает возможность злоумышленника принудить пользователя выполнить нежелательное действие с помощью поддельного запроса со стороннего сайта.</p>
+
+  <h2>2.5. Шаблонизатор Jinja2 и фреймворк Bootstrap 4</h2>
+
+  <p><strong>Jinja2</strong> — мощный и гибкий шаблонизатор для Python, разработанный Армином Ронахером и входящий в состав Flask. Позволяет встраивать динамический контент в HTML-файлы с помощью специальных тегов: <code>{{ выражение }}</code> для вывода значений переменных, <code>{% конструкция %}</code> для управляющих структур (условий, циклов, блоков наследования), <code>{# комментарий #}</code> для незначимых заметок.<sup>[8]</sup></p>
+
+  <p>Ключевой особенностью Jinja2, активно применяемой в проекте, является <strong>наследование шаблонов</strong>: базовый шаблон <code>base.html</code> определяет общую структуру страницы (шапку, навигацию, футер, подключение скриптов) и объявляет именованные блоки (<code>{% block content %}</code>, <code>{% block title %}</code>), которые дочерние шаблоны могут переопределять. Это исключает дублирование кода.</p>
+
+  <p><strong>Bootstrap 4</strong> — CSS-фреймворк с открытым исходным кодом, разработанный компанией Twitter. Предоставляет готовую систему сеток (grid system) для построения адаптивных макетов, набор стилизованных компонентов (кнопки, карточки, таблицы, модальные окна, навигация) и JavaScript-плагины для интерактивных элементов.<sup>[9]</sup> Использование Bootstrap позволило сосредоточиться на логике приложения, не тратя значительного времени на написание CSS с нуля.</p>
+</div>
+
+<!-- ==================== ГЛАВА 3 ==================== -->
+<div class="page">
+  <h1>Глава 3. Описание реализации проекта</h1>
+
+  <h2>3.1. Архитектура приложения</h2>
+
+  <p>Приложение построено по паттерну <strong>Application Factory</strong> в сочетании с <strong>Blueprint</strong>-системой Flask. Application Factory — это функция <code>create_app()</code>, которая создаёт и настраивает экземпляр Flask-приложения, инициализирует расширения и регистрирует Blueprint-модули. Такой подход обеспечивает чёткое разделение конфигурации и логики, упрощает тестирование и исключает проблему циклических импортов.</p>
+
+  <div class="listing-cap">Листинг 2 — Application Factory (app/__init__.py)</div>
+  <pre>from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+from flask_login import LoginManager
+from flask_wtf.csrf import CSRFProtect
+from config import Config
+
+db = SQLAlchemy()
+login_manager = LoginManager()
+csrf = CSRFProtect()
+
+def create_app(config_class=Config):
+    app = Flask(__name__)
+    app.config.from_object(config_class)
+
+    db.init_app(app)
+    login_manager.init_app(app)
+    csrf.init_app(app)
+
+    login_manager.login_view = 'auth.login'
+
+    from app.routes.main import main_bp
+    from app.routes.auth import auth_bp
+    from app.routes.tours import tours_bp
+    from app.routes.admin import admin_bp
+    from app.routes.api import api_bp
+
+    app.register_blueprint(main_bp)
+    app.register_blueprint(auth_bp, url_prefix='/auth')
+    app.register_blueprint(tours_bp, url_prefix='/tours')
+    app.register_blueprint(admin_bp, url_prefix='/admin')
+    app.register_blueprint(api_bp, url_prefix='/api')
+
+    from app.errors import register_error_handlers
+    register_error_handlers(app)
+
+    return app</pre>
+
+  <p>Каждый Blueprint отвечает за свою область функциональности и регистрируется с собственным URL-префиксом. Структура проекта представлена в таблице 2.</p>
+
+  <div class="tbl-label">Таблица 2</div>
+  <div class="tbl-title">Структура файлов проекта</div>
+  <table>
+    <tr><th>Файл / директория</th><th>Назначение</th></tr>
+    <tr><td>run.py</td><td>Точка входа, запуск приложения</td></tr>
+    <tr><td>config.py</td><td>Конфигурационный класс (SECRET_KEY, строка подключения к БД)</td></tr>
+    <tr><td>seed.py</td><td>Скрипт для наполнения БД тестовыми данными</td></tr>
+    <tr><td>requirements.txt</td><td>Список зависимостей с фиксированными версиями</td></tr>
+    <tr><td>app/__init__.py</td><td>Application Factory, инициализация расширений</td></tr>
+    <tr><td>app/models.py</td><td>Модели SQLAlchemy (User, Tour, Category, Booking, Review)</td></tr>
+    <tr><td>app/forms.py</td><td>WTForms-формы (LoginForm, RegisterForm и др.)</td></tr>
+    <tr><td>app/errors.py</td><td>Обработчики HTTP-ошибок 404, 403, 500</td></tr>
+    <tr><td>app/routes/main.py</td><td>Blueprint: главные страницы (/, /about, /contacts и др.)</td></tr>
+    <tr><td>app/routes/auth.py</td><td>Blueprint: аутентификация (/auth/register, /auth/login и др.)</td></tr>
+    <tr><td>app/routes/tours.py</td><td>Blueprint: каталог и бронирование туров</td></tr>
+    <tr><td>app/routes/admin.py</td><td>Blueprint: панель администратора</td></tr>
+    <tr><td>app/routes/api.py</td><td>Blueprint: REST API</td></tr>
+    <tr><td>app/templates/</td><td>22 HTML-шаблона Jinja2</td></tr>
+    <tr><td>app/static/</td><td>Статические файлы: CSS, JS, изображения, шрифты</td></tr>
+  </table>
+
+  <h2>3.2. Проектирование базы данных и модели ORM</h2>
+
+  <p>База данных проекта включает пять взаимосвязанных таблиц. При проектировании соблюдались требования нормальных форм: каждая сущность выделена в отдельную таблицу, избыточное хранение данных отсутствует (например, средний рейтинг тура не хранится в БД, а вычисляется динамически через свойство модели).</p>
+
+  <div class="tbl-label">Таблица 3</div>
+  <div class="tbl-title">Связи между моделями</div>
+  <table>
+    <tr><th>Связь</th><th>Тип</th><th>Описание</th></tr>
+    <tr><td>User → Booking</td><td>Один-ко-многим</td><td>Один пользователь — много бронирований</td></tr>
+    <tr><td>User → Review</td><td>Один-ко-многим</td><td>Один пользователь — много отзывов</td></tr>
+    <tr><td>Tour → Booking</td><td>Один-ко-многим</td><td>Один тур — много бронирований</td></tr>
+    <tr><td>Tour → Review</td><td>Один-ко-многим</td><td>Один тур — много отзывов</td></tr>
+    <tr><td>Category → Tour</td><td>Один-ко-многим</td><td>Одна категория — много туров</td></tr>
+    <tr><td>User ↔ Tour</td><td>Многие-ко-многим</td><td>Избранные туры пользователя (таблица favorites)</td></tr>
+  </table>
+
+  <p>Связь «многие-ко-многим» между пользователями и турами (избранное) реализована через вспомогательную таблицу <code>favorites</code> с двумя внешними ключами. Это стандартный подход для декомпозиции отношений M:N в реляционных СУБД.</p>
+
+  <div class="listing-cap">Листинг 3 — Модель Tour с вычисляемым свойством avg_rating</div>
+  <pre>class Tour(db.Model):
+    __tablename__ = 'tours'
+
+    id          = db.Column(db.Integer, primary_key=True)
+    title       = db.Column(db.String(200), nullable=False)
+    country     = db.Column(db.String(100), nullable=False)
+    city        = db.Column(db.String(100), nullable=False)
+    price       = db.Column(db.Integer, nullable=False)
+    nights      = db.Column(db.Integer, nullable=False)
+    description = db.Column(db.Text)
+    image_url   = db.Column(db.String(500))
+    is_hot      = db.Column(db.Boolean, default=False)
+    discount    = db.Column(db.Integer, default=0)
+    category_id = db.Column(db.Integer, db.ForeignKey('categories.id'), nullable=False)
+    created_at  = db.Column(db.DateTime, default=datetime.utcnow)
+
+    bookings = db.relationship('Booking', backref='tour',
+                               lazy='dynamic', cascade='all, delete-orphan')
+    reviews  = db.relationship('Review',  backref='tour',
+                               lazy='dynamic', cascade='all, delete-orphan')
+
+    @property
+    def avg_rating(self):
+        all_reviews = self.reviews.all()
+        if not all_reviews:
+            return 0
+        return round(sum(r.rating for r in all_reviews) / len(all_reviews), 1)</pre>
+
+  <p>Атрибут <code>cascade='all, delete-orphan'</code> обеспечивает каскадное удаление: при удалении тура все связанные бронирования и отзывы автоматически удаляются из базы, что предотвращает появление «осиротевших» записей.</p>
+
+  <div class="listing-cap">Листинг 4 — Модель User с хешированием пароля</div>
+  <pre>class User(UserMixin, db.Model):
+    __tablename__ = 'users'
+
+    id            = db.Column(db.Integer, primary_key=True)
+    username      = db.Column(db.String(80), unique=True, nullable=False)
+    email         = db.Column(db.String(120), unique=True, nullable=False)
+    password_hash = db.Column(db.String(256), nullable=False)
+    role          = db.Column(db.String(20), default='user')
+    created_at    = db.Column(db.DateTime, default=datetime.utcnow)
+
+    favorite_tours = db.relationship('Tour', secondary=favorites,
+                                     backref='favorited_by', lazy='dynamic')
+
+    def set_password(self, password):
+        self.password_hash = generate_password_hash(password)
+
+    def check_password(self, password):
+        return check_password_hash(self.password_hash, password)
+
+    @property
+    def is_admin(self):
+        return self.role == 'admin'</pre>
+
+  <h2>3.3. Аутентификация и управление доступом</h2>
+
+  <p>Система аутентификации построена на библиотеке Flask-Login с использованием функций хеширования паролей из Werkzeug. Пароль никогда не сохраняется в открытом виде: при регистрации он преобразуется в хеш-сумму с солью с помощью алгоритма PBKDF2-SHA256, при входе введённый пароль проверяется путём сравнения его хеша с хранящейся в базе записью.</p>
+
+  <div class="listing-cap">Листинг 5 — Маршрут регистрации пользователя</div>
+  <pre>@auth_bp.route('/register', methods=['GET', 'POST'])
+def register():
+    if current_user.is_authenticated:
+        return redirect(url_for('main.index'))
+    form = register_form()
+    if form.validate_on_submit():
+        user = User(username=form.username.data, email=form.email.data)
+        user.set_password(form.password.data)
+        try:
+            db.session.add(user)
+            db.session.commit()
+            flash('Регистрация прошла успешно!', 'success')
+            return redirect(url_for('auth.login'))
+        except Exception:
+            db.session.rollback()
+            flash('Ошибка при регистрации', 'danger')
+    for field, errors in form.errors.items():
+        for error in errors:
+            flash(error, 'danger')
+    return render_template('auth/register.html', form=form)</pre>
+
+  <p>Форма регистрации содержит кастомные валидаторы, проверяющие уникальность имени пользователя и адреса электронной почты непосредственно при валидации формы:</p>
+
+  <div class="listing-cap">Листинг 6 — Кастомные валидаторы уникальности</div>
+  <pre>class register_form(FlaskForm):
+    username  = StringField('Имя пользователя',
+                            validators=[DataRequired(), Length(min=3, max=80)])
+    email     = StringField('Email',
+                            validators=[DataRequired(), Email()])
+    password  = PasswordField('Пароль',
+                              validators=[DataRequired(), Length(min=6)])
+    password2 = PasswordField('Подтвердите пароль',
+                              validators=[DataRequired(), EqualTo('password')])
+
+    def validate_username(self, field):
+        if User.query.filter_by(username=field.data).first():
+            raise ValidationError('Имя пользователя уже занято')
+
+    def validate_email(self, field):
+        if User.query.filter_by(email=field.data).first():
+            raise ValidationError('Email уже используется')</pre>
+
+  <p>Разграничение доступа реализовано через собственный декоратор <code>admin_required</code>, применяемый совместно с <code>@login_required</code>. Декоратор проверяет, имеет ли текущий пользователь роль «admin», и возвращает HTTP 403 («Доступ запрещён») в противном случае.</p>
+
+  <div class="listing-cap">Листинг 7 — Декоратор admin_required</div>
+  <pre>from functools import wraps
+from flask import abort
+from flask_login import current_user
+
+def admin_required(f):
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        if not current_user.is_authenticated or not current_user.is_admin:
+            abort(403)
+        return f(*args, **kwargs)
+    return decorated
+
+# применение:
+@admin_bp.route('/tours/new', methods=['GET', 'POST'])
+@login_required
+@admin_required
+def new_tour(): ...</pre>
+
+  <p>Защита данных пользователей от несанкционированного доступа обеспечивается проверкой принадлежности ресурса: перед отменой бронирования система проверяет, что идентификатор пользователя в записи совпадает с идентификатором текущего авторизованного пользователя.</p>
+
+  <div class="listing-cap">Листинг 8 — Проверка владельца бронирования</div>
+  <pre>@auth_bp.route('/profile/booking/&lt;int:booking_id&gt;/cancel', methods=['POST'])
+@login_required
+def cancel_booking(booking_id):
+    booking = Booking.query.get_or_404(booking_id)
+    if booking.user_id != current_user.id:
+        flash('Нет доступа к этому бронированию', 'danger')
+        return redirect(url_for('auth.profile'))
+    if booking.status == 'confirmed':
+        flash('Подтверждённое бронирование нельзя отменить', 'warning')
+        return redirect(url_for('auth.profile'))
+    booking.status = 'cancelled'
+    db.session.commit()
+    flash('Бронирование отменено', 'info')
+    return redirect(url_for('auth.profile'))</pre>
+
+  <h2>3.4. Маршруты и шаблоны</h2>
+
+  <p>Пользовательский интерфейс приложения построен на 22 HTML-шаблонах с использованием системы наследования Jinja2. Базовый шаблон <code>base.html</code> определяет общую структуру всех страниц сайта: навигационное меню, подключение CSS и JavaScript-файлов, блок отображения flash-сообщений и футер. Все остальные шаблоны наследуют <code>base.html</code> и переопределяют блоки <code>title</code> и <code>content</code>.</p>
+
+  <div class="listing-cap">Листинг 9 — Условный контент в шаблоне в зависимости от роли</div>
+  <pre>{% if current_user.is_authenticated %}
+  &lt;a href="{{ url_for('auth.profile') }}"&gt;
+    &lt;i class="fa fa-user-circle"&gt;&lt;/i&gt; {{ current_user.username }}
+  &lt;/a&gt;
+  {% if current_user.is_admin %}
+    &lt;a href="{{ url_for('admin.dashboard') }}"&gt;Панель управления&lt;/a&gt;
+  {% endif %}
+{% else %}
+  &lt;a href="{{ url_for('auth.login') }}"&gt;Войти&lt;/a&gt;
+  &lt;a href="{{ url_for('auth.register') }}"&gt;Регистрация&lt;/a&gt;
+{% endif %}</pre>
+
+  <p>Маршрут каталога туров поддерживает фильтрацию по категории через параметр строки запроса <code>?category=slug</code>. Если параметр передан, из базы данных сначала извлекается объект категории по её уникальному слагу, а затем выполняется фильтрованный запрос туров по <code>category_id</code>.</p>
+
+  <div class="listing-cap">Листинг 10 — Маршрут каталога туров с фильтрацией</div>
+  <pre>@tours_bp.route('/')
+def list_tours():
+    category_slug = request.args.get('category')
+    q = Tour.query
+    current_category = None
+    if category_slug:
+        current_category = Category.query.filter_by(
+            slug=category_slug).first()
+        if current_category:
+            q = q.filter_by(category_id=current_category.id)
+    tours = q.order_by(Tour.created_at.desc()).all()
+    categories = Category.query.all()
+    return render_template('tours/list.html',
+                           tours=tours,
+                           categories=categories,
+                           current_category=current_category)</pre>
+
+  <p>В шаблонах активно используются фильтры Jinja2 для форматирования данных. Например, для вывода числовой цены с разрядными пробелами применяется комбинация встроенного Python-метода <code>format</code> и функции <code>replace</code>: <code>{{ '{:,}'.format(tour.price).replace(',', '&amp;nbsp;') }}</code>. Дата создания бронирования форматируется с помощью метода <code>strftime</code>: <code>{{ booking.created_at.strftime('%d.%m.%Y') }}</code>.</p>
+
+  <p>Статические файлы (CSS, JavaScript, изображения) подключаются исключительно через функцию <code>url_for('static', filename='...')</code>, что обеспечивает корректную генерацию URL независимо от конфигурации сервера.</p>
+
+  <h2>3.5. Панель администратора</h2>
+
+  <p>Панель администратора (<code>Blueprint admin_bp</code>, префикс <code>/admin</code>) предоставляет интерфейс для управления всем содержимым сайта. Доступ к панели разрешён только пользователям с ролью «admin». Панель реализует полный цикл CRUD-операций для сущности «Тур».</p>
+
+  <div class="tbl-label">Таблица 4</div>
+  <div class="tbl-title">Маршруты панели администратора</div>
+  <table>
+    <tr><th>Метод</th><th>URL</th><th>Описание</th></tr>
+    <tr><td>GET</td><td>/admin/</td><td>Дашборд: статистика (туры, бронирования, пользователи)</td></tr>
+    <tr><td>GET</td><td>/admin/tours</td><td>Список всех туров с кнопками редактирования и удаления</td></tr>
+    <tr><td>GET, POST</td><td>/admin/tours/new</td><td>Форма создания нового тура</td></tr>
+    <tr><td>GET, POST</td><td>/admin/tours/&lt;id&gt;/edit</td><td>Форма редактирования существующего тура</td></tr>
+    <tr><td>POST</td><td>/admin/tours/&lt;id&gt;/delete</td><td>Удаление тура</td></tr>
+    <tr><td>GET</td><td>/admin/bookings</td><td>Список всех бронирований с управлением статусами</td></tr>
+    <tr><td>POST</td><td>/admin/bookings/&lt;id&gt;/confirm</td><td>Подтверждение бронирования</td></tr>
+    <tr><td>POST</td><td>/admin/bookings/&lt;id&gt;/cancel</td><td>Отмена бронирования</td></tr>
+  </table>
+
+  <p>Форма создания и редактирования тура (<code>tour_form</code>) содержит десять полей различных типов: строки (<code>StringField</code>), целые числа (<code>IntegerField</code>), многострочный текст (<code>TextAreaField</code>), флажок (<code>BooleanField</code>) и выпадающий список (<code>SelectField</code>) для выбора категории. Список доступных категорий формируется динамически из базы данных при каждом открытии формы.</p>
+
+  <div class="listing-cap">Листинг 11 — Маршрут редактирования тура</div>
+  <pre>@admin_bp.route('/tours/&lt;int:tour_id&gt;/edit', methods=['GET', 'POST'])
+@login_required
+@admin_required
+def edit_tour(tour_id):
+    tour = Tour.query.get_or_404(tour_id)
+    form = tour_form(obj=tour)
+    form.category_id.choices = [
+        (c.id, c.name) for c in Category.query.all()
+    ]
+    if form.validate_on_submit():
+        form.populate_obj(tour)
+        db.session.commit()
+        flash(f'Тур «{tour.title}» обновлён!', 'success')
+        return redirect(url_for('admin.tours'))
+    return render_template('admin/tour_form.html',
+                           form=form, title='Редактировать тур', tour=tour)</pre>
+
+  <h2>3.6. REST API</h2>
+
+  <p>REST API реализован в виде отдельного Blueprint (<code>api_bp</code>, префикс <code>/api</code>) и предоставляет девять эндпоинтов для программного доступа к данным приложения. API использует формат JSON для обмена данными: ответы формируются с помощью функции <code>jsonify()</code>, входящие данные принимаются через <code>request.get_json()</code>.</p>
+
+  <div class="tbl-label">Таблица 5</div>
+  <div class="tbl-title">Эндпоинты REST API</div>
+  <table>
+    <tr><th>Метод</th><th>URL</th><th>Доступ</th><th>Описание</th></tr>
+    <tr><td>GET</td><td>/api/tours</td><td>Все</td><td>Список туров; фильтры: ?hot=1, ?category=slug</td></tr>
+    <tr><td>GET</td><td>/api/tours/&lt;id&gt;</td><td>Все</td><td>Детали тура; 404 если не найден</td></tr>
+    <tr><td>POST</td><td>/api/tours</td><td>Только admin</td><td>Создать тур; валидация обязательных полей</td></tr>
+    <tr><td>PUT</td><td>/api/tours/&lt;id&gt;</td><td>Только admin</td><td>Частичное обновление тура</td></tr>
+    <tr><td>DELETE</td><td>/api/tours/&lt;id&gt;</td><td>Только admin</td><td>Удалить тур</td></tr>
+    <tr><td>GET</td><td>/api/bookings</td><td>Авторизован</td><td>Мои бронирования</td></tr>
+    <tr><td>POST</td><td>/api/bookings</td><td>Авторизован</td><td>Создать бронирование через API</td></tr>
+    <tr><td>GET</td><td>/api/reviews/&lt;tour_id&gt;</td><td>Все</td><td>Отзывы по туру; 404 если тур не найден</td></tr>
+    <tr><td>GET</td><td>/api/categories</td><td>Все</td><td>Список категорий</td></tr>
+  </table>
+
+  <p>Эндпоинты, изменяющие данные (POST, PUT, DELETE), требуют аутентификации через Flask-Login и выполняют дополнительную проверку роли для операций с турами. Все эндпоинты возвращают корректные HTTP-статус-коды: 200 (OK), 201 (Created), 400 (Bad Request), 401 (Unauthorized), 403 (Forbidden), 404 (Not Found), 500 (Internal Server Error).</p>
+
+  <div class="listing-cap">Листинг 12 — Эндпоинт создания бронирования с валидацией</div>
+  <pre>@api_bp.route('/bookings', methods=['POST'])
+@login_required
+def create_booking():
+    data = request.get_json()
+    if not data:
+        return jsonify({'error': 'Нужен JSON'}), 400
+
+    if 'tour_id' not in data or 'people_count' not in data:
+        return jsonify({'error': 'Нужны поля tour_id и people_count'}), 400
+
+    tour = Tour.query.get(data['tour_id'])
+    if not tour:
+        return jsonify({'error': 'Тур не найден'}), 404
+
+    try:
+        people = int(data['people_count'])
+    except (ValueError, TypeError):
+        return jsonify({'error': 'people_count должно быть числом'}), 400
+
+    if not (1 <= people <= 20):
+        return jsonify({'error': 'people_count от 1 до 20'}), 400
+
+    booking = Booking(
+        user_id=current_user.id,
+        tour_id=tour.id,
+        people_count=people,
+        total_price=tour.price * people
+    )
+    db.session.add(booking)
+    db.session.commit()
+    return jsonify(booking.to_dict()), 201</pre>
+
+  <p>Сериализация объектов в JSON реализована через методы <code>to_dict()</code>, определённые на каждой модели. Это позволяет централизованно управлять набором полей, возвращаемых в API-ответах, и избежать случайной утечки внутренних данных (например, хеша пароля).</p>
+
+  <p>Обработка ошибок на уровне всего приложения вынесена в модуль <code>app/errors.py</code>. При возникновении ошибок 404, 403 и 500 Flask вызывает соответствующий обработчик, который возвращает кастомную HTML-страницу с дружественным сообщением.</p>
+
+  <div class="listing-cap">Листинг 13 — Обработчики HTTP-ошибок</div>
+  <pre>def register_error_handlers(app):
+    @app.errorhandler(404)
+    def not_found(e):
+        return render_template('errors/404.html'), 404
+
+    @app.errorhandler(403)
+    def forbidden(e):
+        return render_template('errors/403.html'), 403
+
+    @app.errorhandler(500)
+    def internal_error(e):
+        return render_template('errors/500.html'), 500</pre>
+</div>
+
+<!-- ==================== ЗАКЛЮЧЕНИЕ ==================== -->
+<div class="page">
+  <h1>Заключение</h1>
+
+  <p>В ходе выполнения учебной практики было разработано полнофункциональное веб-приложение «Kairos Travel» — система бронирования туров для туристического агентства.</p>
+
+  <p>В рамках работы были решены все поставленные задачи:</p>
+
+  <ol>
+    <li>Изучены технологии веб-разработки на Python: фреймворк Flask 3.0, ORM SQLAlchemy 2.0, расширения Flask-Login и Flask-WTF. Получены практические навыки построения приложений по паттерну Application Factory с разбиением на Blueprint-модули.</li>
+    <li>Спроектирована реляционная база данных SQLite, включающая пять взаимосвязанных таблиц: пользователи, туры, категории, бронирования и отзывы. Реализованы связи «один-ко-многим» и «многие-ко-многим» с использованием механизмов SQLAlchemy.</li>
+    <li>Реализована система аутентификации с безопасным хранением паролей (алгоритм PBKDF2-SHA256), защитой форм от CSRF-атак и разграничением прав доступа по ролям (пользователь / администратор) через собственный декоратор.</li>
+    <li>Разработаны маршруты приложения и 22 HTML-шаблона с использованием Jinja2, организованных по принципу наследования от базового шаблона. Интерфейс реализован на основе Bootstrap 4 и является адаптивным.</li>
+    <li>Создана панель администратора, реализующая полный цикл CRUD-операций для управления турами и бронированиями.</li>
+    <li>Разработан REST API, включающий девять эндпоинтов с поддержкой HTTP-методов GET, POST, PUT и DELETE, валидацией входных данных и корректными HTTP-статус-кодами.</li>
+    <li>Проведено ручное тестирование приложения по десяти ключевым сценариям использования. Критических ошибок не выявлено.</li>
+  </ol>
+
+  <p>На выходе получено работоспособное веб-приложение, запускаемое командой <code>python run.py</code> и доступное по адресу <code>http://127.0.0.1:5000</code>. Приложение обеспечивает полный цикл взаимодействия клиента с туристическим агентством в онлайн-формате.</p>
+
+  <p>В процессе выполнения проекта были изучены и применены на практике принципы объектно-реляционного отображения, паттерны проектирования веб-приложений, механизмы защиты веб-сервисов (хеширование паролей, CSRF-защита, контроль доступа), а также основы REST API.</p>
+
+  <p>Направлениями дальнейшего развития проекта могут стать: реализация поиска туров по ключевым словам и ценовому диапазону, переход на PostgreSQL для обеспечения многопользовательского доступа, добавление email-уведомлений, системы онлайн-оплаты, а также написание автоматических тестов с использованием библиотеки pytest.</p>
+</div>
+
+<!-- ==================== СПИСОК ИСТОЧНИКОВ ==================== -->
+<div class="page sources">
+  <h1>Список источников</h1>
+
+  <ol>
+    <li>Grinberg M. Flask Web Development: Developing Web Applications with Python. — 2nd ed. — Sebastopol: O'Reilly Media, 2018. — 316 p. — ISBN 978-1491991725.</li>
+    <li>Ronacher A. Flask Documentation (3.0.x) [Электронный ресурс]. — URL: https://flask.palletsprojects.com/en/3.0.x/ (дата обращения: 01.06.2025).</li>
+    <li>Python Software Foundation. The Python Language Reference [Электронный ресурс]. — URL: https://docs.python.org/3/ (дата обращения: 01.06.2025).</li>
+    <li>Bayer M. SQLAlchemy Documentation [Электронный ресурс]. — URL: https://docs.sqlalchemy.org/en/20/ (дата обращения: 01.06.2025).</li>
+    <li>Flask-Login Documentation [Электронный ресурс]. — URL: https://flask-login.readthedocs.io/en/latest/ (дата обращения: 01.06.2025).</li>
+    <li>Flask-WTF Documentation [Электронный ресурс]. — URL: https://flask-wtf.readthedocs.io/en/1.2.x/ (дата обращения: 01.06.2025).</li>
+    <li>Jinja2 Documentation [Электронный ресурс]. — URL: https://jinja.palletsprojects.com/en/3.1.x/ (дата обращения: 01.06.2025).</li>
+    <li>Bootstrap 4 Documentation [Электронный ресурс]. — URL: https://getbootstrap.com/docs/4.6/ (дата обращения: 01.06.2025).</li>
+    <li>Fielding R. T. Architectural Styles and the Design of Network-based Software Architectures: PhD Dissertation. — University of California, Irvine, 2000. — 162 p.</li>
+  </ol>
+</div>
+
+</body>
+</html>

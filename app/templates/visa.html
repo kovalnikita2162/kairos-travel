@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Оформление виз{% endblock %}
+{% block content %}
+<div class="page-hero hero-visa"><div class="container"><h1>Оформление виз</h1><nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">Главная</a></li><li class="breadcrumb-item active">Визы</li></ol></nav></div></div>
+<section class="page-content"><div class="container"><div class="section-heading"><span class="section-tag">Наши услуги</span><h2>Визовая <em>поддержка</em></h2><p>Поможем оформить визу в любую страну — быстро и без лишних хлопот</p></div>
+<div class="row"><div class="col-md-4 mb-4"><div class="info-box p-4 text-center"><i class="fa fa-file-text-o fa-2x mb-3" style="color:var(--primary);display:block;"></i><h5>Шенгенская виза</h5><p style="font-size:14px;color:#666;">Германия, Франция, Италия и ещё 24 страны</p></div></div><div class="col-md-4 mb-4"><div class="info-box p-4 text-center"><i class="fa fa-globe fa-2x mb-3" style="color:var(--primary);display:block;"></i><h5>Туристическая виза</h5><p style="font-size:14px;color:#666;">США, Великобритания, Китай, ОАЭ и другие</p></div></div><div class="col-md-4 mb-4"><div class="info-box p-4 text-center"><i class="fa fa-plane fa-2x mb-3" style="color:var(--primary);display:block;"></i><h5>Электронная виза</h5><p style="font-size:14px;color:#666;">Турция, Египет, Вьетнам — оформление онлайн</p></div></div></div>
+<div class="text-center mt-4"><a href="{{ url_for('main.contacts') }}" class="btn-primary-k">Записаться на консультацию</a></div></div></section>
+{% endblock %}

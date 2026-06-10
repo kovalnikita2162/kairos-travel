@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Страхование{% endblock %}
+{% block content %}
+<div class="page-hero hero-insurance"><div class="container"><h1>Страхование</h1><nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">Главная</a></li><li class="breadcrumb-item active">Страхование</li></ol></nav></div></div>
+<section class="page-content"><div class="container"><div class="section-heading"><span class="section-tag">Защита туристов</span><h2>Страхование <em>путешественников</em></h2><p>Оформим страховку для любого типа поездки</p></div>
+<div class="row"><div class="col-md-4 mb-4"><div class="info-box p-4 text-center"><i class="fa fa-heartbeat fa-2x mb-3" style="color:var(--primary);display:block;"></i><h5>Медицинская страховка</h5><p style="font-size:14px;color:#666;">Покрытие медицинских расходов за рубежом</p></div></div><div class="col-md-4 mb-4"><div class="info-box p-4 text-center"><i class="fa fa-suitcase fa-2x mb-3" style="color:var(--primary);display:block;"></i><h5>Страхование багажа</h5><p style="font-size:14px;color:#666;">Защита от потери и повреждения вещей</p></div></div><div class="col-md-4 mb-4"><div class="info-box p-4 text-center"><i class="fa fa-ban fa-2x mb-3" style="color:var(--primary);display:block;"></i><h5>Отмена поездки</h5><p style="font-size:14px;color:#666;">Компенсация при вынужденной отмене тура</p></div></div></div>
+<div class="text-center mt-4"><a href="{{ url_for('main.contacts') }}" class="btn-primary-k">Оформить страховку</a></div></div></section>
+{% endblock %}

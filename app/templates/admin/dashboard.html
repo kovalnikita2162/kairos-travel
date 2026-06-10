@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block title %}Панель управления{% endblock %}
+
+{% block content %}
+<section style="padding:40px 0;background:#f8f9fa;min-height:80vh;">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <h2><i class="fa fa-cog mr-2" style="color:var(--primary);"></i>Панель управления</h2>
+    </div>
+
+    <!-- Статистика -->
+    <div class="row mb-4">
+      <div class="col-md-3 col-6 mb-3">
+        <div class="card border-0 shadow-sm text-center p-3">
+          <div style="font-size:40px;font-weight:700;color:var(--primary);">{{ tours_count }}</div>
+          <div class="text-muted">Туров</div>
+          <a href="{{ url_for('admin.tours') }}" class="stretched-link"></a>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 mb-3">
+        <div class="card border-0 shadow-sm text-center p-3">
+          <div style="font-size:40px;font-weight:700;color:#f5a623;">{{ pending_count }}</div>
+          <div class="text-muted">Ожидают подтверждения</div>
+          <a href="{{ url_for('admin.bookings') }}" class="stretched-link"></a>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 mb-3">
+        <div class="card border-0 shadow-sm text-center p-3">
+          <div style="font-size:40px;font-weight:700;color:#43a047;">{{ bookings_count }}</div>
+          <div class="text-muted">Всего броней</div>
+          <a href="{{ url_for('admin.bookings') }}" class="stretched-link"></a>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 mb-3">
+        <div class="card border-0 shadow-sm text-center p-3">
+          <div style="font-size:40px;font-weight:700;color:#5c6bc0;">{{ users_count }}</div>
+          <div class="text-muted">Пользователей</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Быстрые действия -->
+    <div class="row mb-4">
+      <div class="col-md-4 mb-3">
+        <a href="{{ url_for('admin.new_tour') }}" class="card border-0 shadow-sm p-3 d-flex flex-row align-items-center text-decoration-none">
+          <i class="fa fa-plus-circle fa-2x mr-3" style="color:var(--primary);"></i>
+          <div>
+            <strong>Добавить тур</strong>
+            <div class="text-muted" style="font-size:13px;">Создать новое предложение</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4 mb-3">
+        <a href="{{ url_for('admin.tours') }}" class="card border-0 shadow-sm p-3 d-flex flex-row align-items-center text-decoration-none">
+          <i class="fa fa-list fa-2x mr-3" style="color:#43a047;"></i>
+          <div>
+            <strong>Управление турами</strong>
+            <div class="text-muted" style="font-size:13px;">Редактировать / удалять</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4 mb-3">
+        <a href="{{ url_for('admin.bookings') }}" class="card border-0 shadow-sm p-3 d-flex flex-row align-items-center text-decoration-none">
+          <i class="fa fa-calendar-check-o fa-2x mr-3" style="color:#f5a623;"></i>
+          <div>
+            <strong>Бронирования</strong>
+            <div class="text-muted" style="font-size:13px;">Подтверждать заявки</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Последние бронирования -->
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white py-3">
+        <h6 class="mb-0">Последние бронирования</h6>
+      </div>
+      <div class="card-body p-0">
+        {% if recent_bookings %}
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead style="background:#f8f9fa;">
+              <tr><th>#</th><th>Пользователь</th><th>Тур</th><th>Сумма</th><th>Статус</th><th>Дата</th></tr>
+            </thead>
+            <tbody>
+              {% for b in recent_bookings %}
+              <tr>
+                <td>{{ b.id }}</td>
+                <td>{{ b.user.username }}</td>
+                <td>{{ b.tour.title }}</td>
+                <td>{{ '{:,}'.format(b.total_price).replace(',', ' ') }} ₽</td>
+                <td>
+                  {% if b.status == 'pending' %}<span class="badge badge-warning">Ожидает</span>
+                  {% elif b.status == 'confirmed' %}<span class="badge badge-success">Подтверждено</span>
+                  {% else %}<span class="badge badge-danger">Отменено</span>{% endif %}
+                </td>
+                <td>{{ b.created_at.strftime('%d.%m.%Y') }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="text-center text-muted py-4">Бронирований пока нет</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

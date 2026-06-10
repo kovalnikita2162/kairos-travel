@@ -1,0 +1,282 @@
+{% extends 'base.html' %}
+{% block title %}Личный кабинет | Kairos Travel{% endblock %}
+{% block content %}
+
+<div class="page-hero" style="background:linear-gradient(135deg,var(--primary) 0%,#1a3c6e 100%);padding:60px 0 0;">
+  <div class="container">
+    <div class="profile-hero-inner">
+      <div class="profile-avatar-wrap">
+        <div class="profile-avatar-big">{{ current_user.username[0].upper() }}</div>
+      </div>
+      <div class="profile-hero-info">
+        <h1 class="profile-hero-name">{{ current_user.username }}</h1>
+        <div class="profile-hero-meta">
+          <span><i class="fa fa-envelope"></i> {{ current_user.email }}</span>
+          <span><i class="fa fa-calendar"></i> С нами с {{ current_user.created_at.strftime('%d.%m.%Y') }}</span>
+          {% if current_user.is_admin %}<span class="profile-badge-admin"><i class="fa fa-shield"></i> Администратор</span>{% endif %}
+        </div>
+      </div>
+    </div>
+    <!-- Вкладки -->
+    <ul class="profile-tabs">
+      <li class="active" data-tab="bookings"><i class="fa fa-suitcase"></i> Бронирования
+        {% if bookings %}<span class="tab-count">{{ bookings|length }}</span>{% endif %}
+      </li>
+      <li data-tab="favorites"><i class="fa fa-heart"></i> Избранное
+        {% if favorites %}<span class="tab-count">{{ favorites|length }}</span>{% endif %}
+      </li>
+    </ul>
+  </div>
+</div>
+
+<section class="page-content" style="padding-top:36px;">
+  <div class="container">
+
+    <!-- Карточки статистики -->
+    <div class="row mb-4">
+      <div class="col-md-3 col-6 mb-3">
+        <div class="profile-stat-card">
+          <div class="psc-icon"><i class="fa fa-suitcase"></i></div>
+          <div class="psc-num">{{ bookings|length }}</div>
+          <div class="psc-label">Бронирований</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 mb-3">
+        <div class="profile-stat-card">
+          <div class="psc-icon psc-icon-green"><i class="fa fa-check-circle"></i></div>
+          <div class="psc-num">{{ bookings|selectattr('status','eq','confirmed')|list|length }}</div>
+          <div class="psc-label">Подтверждено</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 mb-3">
+        <div class="profile-stat-card">
+          <div class="psc-icon psc-icon-red"><i class="fa fa-heart"></i></div>
+          <div class="psc-num">{{ favorites|length }}</div>
+          <div class="psc-label">В избранном</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 mb-3">
+        <div class="profile-stat-card">
+          {% set total = bookings|selectattr('status','ne','cancelled')|sum(attribute='total_price') %}
+          <div class="psc-icon psc-icon-accent"><i class="fa fa-rub"></i></div>
+          <div class="psc-num" style="font-size:20px;">{{ '{:,}'.format(total|int).replace(',', ' ') }}</div>
+          <div class="psc-label">₽ потрачено</div>
+        </div>
+      </div>
+    </div>
+
+    {% if current_user.is_admin %}
+    <div class="info-box accent mb-4">
+      <p><i class="fa fa-shield" style="margin-right:8px;color:var(--accent);"></i>
+        У вас права администратора. <a href="{{ url_for('admin.dashboard') }}" style="color:var(--primary);font-weight:600;">Перейти в панель управления →</a>
+      </p>
+    </div>
+    {% endif %}
+
+    <!-- Вкладка: Бронирования -->
+    <div class="profile-tab-content active" id="tab-bookings">
+      {% if bookings %}
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3">
+          <h6 class="mb-0"><i class="fa fa-suitcase mr-2" style="color:var(--primary);"></i>Мои бронирования</h6>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead style="background:#f8f9fa;">
+                <tr><th>Тур</th><th>Чел.</th><th>Сумма</th><th>Статус</th><th>Дата</th><th></th></tr>
+              </thead>
+              <tbody>
+                {% for b in bookings %}
+                <tr>
+                  <td>
+                    <a href="{{ url_for('tours.detail', tour_id=b.tour_id) }}" style="font-weight:600;color:var(--primary);">{{ b.tour.title }}</a>
+                    <div style="font-size:12px;color:#aaa;">{{ b.tour.country }}, {{ b.tour.city }}</div>
+                  </td>
+                  <td>{{ b.people_count }}</td>
+                  <td><strong>{{ '{:,}'.format(b.total_price).replace(',', ' ') }} ₽</strong></td>
+                  <td>
+                    {% if b.status == 'pending' %}<span class="badge badge-warning">Ожидает</span>
+                    {% elif b.status == 'confirmed' %}<span class="badge badge-success">Подтверждено</span>
+                    {% else %}<span class="badge badge-danger">Отменено</span>{% endif %}
+                  </td>
+                  <td style="font-size:12px;white-space:nowrap;">{{ b.created_at.strftime('%d.%m.%Y') }}</td>
+                  <td>
+                    {% if b.status == 'pending' %}
+                    <form method="post" action="{{ url_for('auth.cancel_booking', booking_id=b.id) }}" style="display:inline;">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                      <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Отменить бронирование?')">Отменить</button>
+                    </form>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <div class="profile-empty-state">
+        <i class="fa fa-suitcase fa-3x mb-3" style="color:#ddd;"></i>
+        <h5>У вас пока нет бронирований</h5>
+        <p class="text-muted">Выберите тур и отправьтесь в путешествие!</p>
+        <a href="{{ url_for('tours.list_tours') }}" class="btn-primary-k mt-2">Смотреть туры</a>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Вкладка: Избранное -->
+    <div class="profile-tab-content" id="tab-favorites">
+      {% if favorites %}
+      <div class="row">
+        {% for tour in favorites %}
+        <div class="col-lg-3 col-md-4 col-6 mb-4">
+          <a href="{{ url_for('tours.detail', tour_id=tour.id) }}" style="text-decoration:none;color:inherit;display:block;">
+            <div class="tour-card" style="font-size:13px;height:100%;">
+              <div class="card-img">
+                <img src="{{ url_for('static', filename=tour.image_url) }}" alt="{{ tour.title }}" style="height:140px;object-fit:cover;">
+                {% if tour.is_hot %}<div class="card-badges"><span class="badge-hot">Горящий</span></div>{% endif %}
+              </div>
+              <div class="card-body p-3">
+                <div class="country" style="font-size:11px;"><i class="fa fa-map-marker"></i> {{ tour.country }} · {{ tour.city }}</div>
+                <strong style="font-size:13px;line-height:1.4;display:block;margin:6px 0;">{{ tour.title }}</strong>
+                <div class="price" style="font-size:14px;">{{ '{:,}'.format(tour.price).replace(',', ' ') }} ₽</div>
+              </div>
+            </div>
+          </a>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="profile-empty-state">
+        <i class="fa fa-heart-o fa-3x mb-3" style="color:#ddd;"></i>
+        <h5>В избранном пусто</h5>
+        <p class="text-muted">Добавляйте туры в избранное, чтобы не потерять!</p>
+        <a href="{{ url_for('tours.list_tours') }}" class="btn-primary-k mt-2">Смотреть туры</a>
+      </div>
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+/* Profile hero */
+.profile-hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-bottom: 24px;
+}
+.profile-avatar-big {
+  width: 90px;
+  height: 90px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 36px;
+  font-weight: 800;
+  flex-shrink: 0;
+  border: 4px solid rgba(255,255,255,0.3);
+}
+.profile-hero-name {
+  color: #fff;
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+.profile-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: rgba(255,255,255,0.75);
+  font-size: 13px;
+}
+.profile-hero-meta span { display: flex; align-items: center; gap: 6px; }
+.profile-badge-admin {
+  background: var(--accent);
+  color: #fff !important;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+/* Tabs */
+.profile-tabs {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 4px;
+}
+.profile-tabs li {
+  padding: 12px 24px;
+  color: rgba(255,255,255,0.65);
+  cursor: pointer;
+  border-radius: 10px 10px 0 0;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all .2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.profile-tabs li:hover { background: rgba(255,255,255,0.1); color: #fff; }
+.profile-tabs li.active { background: var(--white); color: var(--primary); }
+.tab-count {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 20px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+/* Tab content */
+.profile-tab-content { display: none; }
+.profile-tab-content.active { display: block; }
+/* Stat cards */
+.profile-stat-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  height: 100%;
+}
+.psc-icon {
+  width: 44px; height: 44px;
+  background: rgba(var(--primary-rgb), 0.1);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 10px;
+  color: var(--primary);
+  font-size: 18px;
+}
+.psc-icon-green { background: rgba(40,167,69,0.1); color: #28a745; }
+.psc-icon-red   { background: rgba(220,53,69,0.1);  color: #dc3545; }
+.psc-icon-accent{ background: rgba(var(--accent-rgb),0.1); color: var(--accent); }
+.psc-num   { font-size: 26px; font-weight: 800; color: var(--primary); line-height: 1; margin-bottom: 4px; }
+.psc-label { font-size: 12px; color: var(--text-muted); }
+/* Empty state */
+.profile-empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--light-bg);
+  border-radius: 18px;
+}
+</style>
+
+<script>
+document.querySelectorAll('.profile-tabs li').forEach(function(tab) {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.profile-tabs li').forEach(function(t){ t.classList.remove('active'); });
+    document.querySelectorAll('.profile-tab-content').forEach(function(c){ c.classList.remove('active'); });
+    tab.classList.add('active');
+    document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+  });
+});
+</script>
+{% endblock %}

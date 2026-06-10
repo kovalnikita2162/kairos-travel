@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Корпоративный отдых{% endblock %}
+{% block content %}
+<div class="page-hero hero-corporate"><div class="container"><h1>Корпоративный отдых</h1><nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">Главная</a></li><li class="breadcrumb-item active">Корпоративный отдых</li></ol></nav></div></div>
+<section class="page-content"><div class="container"><div class="section-heading"><span class="section-tag">Для бизнеса</span><h2>Корпоративные <em>путешествия</em></h2><p>Организуем отдых для вашей команды любого масштаба</p></div>
+<div class="row"><div class="col-md-4 mb-4"><div class="info-box p-4 text-center"><i class="fa fa-building fa-2x mb-3" style="color:var(--primary);display:block;"></i><h5>Командный отдых</h5><p style="font-size:14px;color:#666;">Организация корпоративов и тимбилдингов</p></div></div><div class="col-md-4 mb-4"><div class="info-box p-4 text-center"><i class="fa fa-briefcase fa-2x mb-3" style="color:var(--primary);display:block;"></i><h5>Деловые поездки</h5><p style="font-size:14px;color:#666;">Бизнес-трипы, конференции, выставки</p></div></div><div class="col-md-4 mb-4"><div class="info-box p-4 text-center"><i class="fa fa-gift fa-2x mb-3" style="color:var(--primary);display:block;"></i><h5>Поощрительные туры</h5><p style="font-size:14px;color:#666;">Награждение лучших сотрудников незабываемой поездкой</p></div></div></div>
+<div class="text-center mt-4"><a href="{{ url_for('main.contacts') }}" class="btn-primary-k">Получить предложение</a></div></div></section>
+{% endblock %}

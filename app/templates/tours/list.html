@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}Все туры{% endblock %}
+
+{% block content %}
+<div class="page-hero hero-hot-tours">
+  <div class="container">
+    <h1>Все туры</h1>
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">Главная</a></li><li class="breadcrumb-item active">Туры</li></ol></nav>
+  </div>
+</div>
+
+<section class="tours-section" style="padding-top:40px;">
+  <div class="container">
+
+    <!-- Фильтр по категориям -->
+    <div class="mb-4">
+      <a href="{{ url_for('tours.list_tours') }}" class="btn btn-sm {% if not current_category %}btn-primary{% else %}btn-outline-secondary{% endif %} mr-2 mb-2">Все</a>
+      {% for cat in categories %}
+      <a href="{{ url_for('tours.list_tours', category=cat.slug) }}"
+         class="btn btn-sm {% if current_category and current_category.id == cat.id %}btn-primary{% else %}btn-outline-secondary{% endif %} mr-2 mb-2">
+        {{ cat.name }}
+      </a>
+      {% endfor %}
+    </div>
+
+    {% if tours %}
+    <div class="row">
+      {% for tour in tours %}
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="tour-card">
+          <div class="card-img">
+            <img src="{{ url_for('static', filename=tour.image_url) }}" alt="{{ tour.title }}">
+            <div class="card-badges">
+              {% if tour.is_hot %}<span class="badge-hot">Горящий</span>{% endif %}
+              {% if tour.discount %}<span class="badge-sale">−{{ tour.discount }}%</span>{% endif %}
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="country"><i class="fa fa-map-marker"></i> {{ tour.country }} · {{ tour.city }}</div>
+            <h4>{{ tour.title }}</h4>
+            <div class="tour-meta">
+              <span><i class="fa fa-calendar"></i> {{ tour.nights }} ночей</span>
+              {% if tour.avg_rating > 0 %}
+              <span><i class="fa fa-star" style="color:#f5a623;"></i> {{ tour.avg_rating }} ({{ tour.reviews_count }})</span>
+              {% endif %}
+            </div>
+            <div class="price-row">
+              <div>
+                <span class="price">от {{ '{:,}'.format(tour.price).replace(',', ' ') }} ₽</span>
+                <span class="price-label">с человека</span>
+              </div>
+              <a href="{{ url_for('tours.detail', tour_id=tour.id) }}" class="btn-primary-k" style="padding:10px 20px;font-size:12px;">Подробнее</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+      <i class="fa fa-search fa-3x mb-3" style="color:#ccc;display:block;"></i>
+      <h4 style="color:#aaa;">Туры не найдены</h4>
+      <a href="{{ url_for('tours.list_tours') }}" class="btn-primary-k mt-3">Показать все</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

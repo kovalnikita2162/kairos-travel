@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}Горящие туры{% endblock %}
+
+{% block content %}
+<div class="page-hero hero-hot-tours">
+  <div class="container">
+    <h1>Горящие туры</h1>
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">Главная</a></li><li class="breadcrumb-item active">Горящие туры</li></ol></nav>
+  </div>
+</div>
+
+<section class="page-content" style="padding-bottom:0;">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-tag">Срочные предложения</span>
+      <h2>Горящие <em>туры</em></h2>
+      <p>Предложения последней минуты с максимальными скидками. Обновляются ежедневно!</p>
+    </div>
+    <div class="info-box accent mb-5">
+      <p><i class="fa fa-fire" style="color:var(--accent);margin-right:8px;"></i> <strong>Что такое горящий тур?</strong> Это туры с ценой ниже рыночной на 20–50%, которые туроператоры продают незадолго до начала поездки (обычно за 1–14 дней). Количество мест ограничено!</p>
+    </div>
+  </div>
+</section>
+
+<section class="tours-section" style="padding-top:30px;">
+  <div class="container">
+    {% if tours %}
+    <div class="row">
+      {% for tour in tours %}
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="tour-card">
+          <div class="card-img">
+            <img src="{{ url_for('static', filename=tour.image_url) }}" alt="{{ tour.title }}">
+            <div class="card-badges">
+              <span class="badge-hot">Горящий</span>
+              {% if tour.discount %}<span class="badge-sale">−{{ tour.discount }}%</span>{% endif %}
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="country"><i class="fa fa-map-marker"></i> {{ tour.country }} · {{ tour.city }}</div>
+            <h4>{{ tour.title }}</h4>
+            <div class="tour-meta">
+              <span><i class="fa fa-calendar"></i> {{ tour.nights }} ночей</span>
+              <span><i class="fa fa-tag"></i> {{ tour.category.name }}</span>
+            </div>
+            <div class="price-row">
+              <div>
+                <span class="price">от {{ '{:,}'.format(tour.price).replace(',', ' ') }} ₽</span>
+                <span class="price-label">с человека</span>
+              </div>
+              <a href="{{ url_for('tours.detail', tour_id=tour.id) }}" class="btn-primary-k" style="padding:10px 18px;font-size:12px;">Забронировать</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+      <p style="color:#aaa;">Горящих туров сейчас нет. Загляните позже!</p>
+      <a href="{{ url_for('tours.list_tours') }}" class="btn-primary-k mt-3">Смотреть все туры</a>
+    </div>
+    {% endif %}
+
+    <!-- Форма обратной связи -->
+    <div class="callback-card mt-5" id="hotform">
+      <div class="row align-items-center">
+        <div class="col-lg-7 mb-4 mb-lg-0">
+          <h3>Не нашли подходящий вариант?</h3>
+          <p>Оставьте заявку — и мы подберём горящий тур специально для вас в течение 30 минут.</p>
+        </div>
+        <div class="col-lg-5">
+          <form method="post" action="{{ url_for('main.callback') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="d-flex" style="gap:10px;">
+              <input type="tel" name="phone" class="form-control" placeholder="+7 (___) ___-__-__" required>
+              <button type="submit" class="btn-accent-k" style="white-space:nowrap;">Позвоните мне</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

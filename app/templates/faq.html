@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Частые вопросы{% endblock %}
+{% block content %}
+<div class="page-hero hero-faq">
+  <div class="container">
+    <h1>Частые вопросы</h1>
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">Главная</a></li><li class="breadcrumb-item active">FAQ</li></ol></nav>
+  </div>
+</div>
+
+<section class="page-content">
+  <div class="container" style="max-width:820px;">
+    <div id="faq-accordion">
+      <div class="card mb-3 border-0 shadow-sm"><div class="card-header bg-white"><button class="btn btn-link text-left w-100 font-weight-bold" data-toggle="collapse" data-target="#f1">Как забронировать тур?</button></div><div id="f1" class="collapse show" data-parent="#faq-accordion"><div class="card-body text-muted">Выберите тур в каталоге, нажмите «Забронировать», укажите количество человек. После оформления заявки менеджер свяжется с вами для подтверждения.</div></div></div>
+
+      <div class="card mb-3 border-0 shadow-sm"><div class="card-header bg-white"><button class="btn btn-link text-left w-100 font-weight-bold collapsed" data-toggle="collapse" data-target="#f2">Что такое горящий тур?</button></div><div id="f2" class="collapse" data-parent="#faq-accordion"><div class="card-body text-muted">Горящий тур — предложение со скидкой 20–50% за 1–14 дней до отправления. Мест мало — бронируйте сразу!</div></div></div>
+
+      <div class="card mb-3 border-0 shadow-sm"><div class="card-header bg-white"><button class="btn btn-link text-left w-100 font-weight-bold collapsed" data-toggle="collapse" data-target="#f3">Нужно ли регистрироваться?</button></div><div id="f3" class="collapse" data-parent="#faq-accordion"><div class="card-body text-muted">Да, для бронирования необходимо создать аккаунт. Регистрация занимает меньше минуты.</div></div></div>
+
+      <div class="card mb-3 border-0 shadow-sm"><div class="card-header bg-white"><button class="btn btn-link text-left w-100 font-weight-bold collapsed" data-toggle="collapse" data-target="#f4">Как отменить бронирование?</button></div><div id="f4" class="collapse" data-parent="#faq-accordion"><div class="card-body text-muted">Неподтверждённое бронирование можно отменить в личном кабинете. Подтверждённое — только по звонку менеджеру.</div></div></div>
+
+      <div class="card mb-3 border-0 shadow-sm"><div class="card-header bg-white"><button class="btn btn-link text-left w-100 font-weight-bold collapsed" data-toggle="collapse" data-target="#f5">Какие документы нужны?</button></div><div id="f5" class="collapse" data-parent="#faq-accordion"><div class="card-body text-muted">Для большинства направлений — загранпаспорт со сроком действия не менее 6 месяцев. Для некоторых стран — виза. Мы поможем с её оформлением.</div></div></div>
+
+      <div class="card mb-3 border-0 shadow-sm"><div class="card-header bg-white"><button class="btn btn-link text-left w-100 font-weight-bold collapsed" data-toggle="collapse" data-target="#f6">Нужна ли страховка?</button></div><div id="f6" class="collapse" data-parent="#faq-accordion"><div class="card-body text-muted">Страховка входит в стоимость большинства туров. При желании можно оформить расширенную страховку — обратитесь к менеджеру.</div></div></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

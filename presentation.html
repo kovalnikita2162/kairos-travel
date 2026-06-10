@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kairos Travel — Презентация проекта</title>
+<style>
+  :root {
+    --primary: #e8621a;
+    --primary2: #f0a500;
+    --dark: #1a1a2e;
+    --dark2: #16213e;
+    --light: #f8f9fa;
+    --white: #ffffff;
+    --accent: #ff7b35;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0d0d1a;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  .slideshow {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 80px;
+    animation: fadeIn 0.4s ease;
+  }
+  .slide.active { display: flex; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- Slide backgrounds ---- */
+  .slide-1 {
+    background: linear-gradient(135deg, #1a0a00 0%, #3d1500 40%, #7a2e00 100%);
+  }
+  .slide-2, .slide-3, .slide-4, .slide-5, .slide-6, .slide-7 {
+    background: linear-gradient(160deg, #12122a 0%, #1e1e3f 60%, #0d1929 100%);
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-top: 70px;
+  }
+
+  /* ---- Slide 1 ---- */
+  .s1-logo {
+    width: 90px; height: 90px;
+    background: linear-gradient(135deg, var(--primary2), var(--primary));
+    border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 52px; font-weight: 900; color: #fff;
+    margin-bottom: 32px;
+    box-shadow: 0 8px 40px rgba(232,98,26,0.5);
+  }
+  .s1-title {
+    font-size: 52px; font-weight: 800; color: #fff;
+    text-align: center; line-height: 1.15;
+    letter-spacing: -1px;
+  }
+  .s1-title span { color: var(--accent); }
+  .s1-sub {
+    font-size: 20px; color: rgba(255,255,255,0.6);
+    margin-top: 16px; text-align: center;
+  }
+  .s1-tag {
+    margin-top: 40px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 30px;
+    padding: 10px 28px;
+    font-size: 15px; color: rgba(255,255,255,0.7);
+    letter-spacing: 1px;
+  }
+
+  /* ---- Slide header ---- */
+  .slide-num {
+    position: absolute;
+    top: 28px; right: 40px;
+    font-size: 13px; color: rgba(255,255,255,0.25);
+    letter-spacing: 2px;
+  }
+  .slide-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 36px; width: 100%;
+  }
+  .slide-header .bar {
+    width: 6px; height: 44px; border-radius: 3px;
+    background: linear-gradient(180deg, var(--accent), var(--primary2));
+  }
+  .slide-header h2 {
+    font-size: 34px; font-weight: 700; color: #fff;
+    letter-spacing: -0.5px;
+  }
+
+  /* ---- Content atoms ---- */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; }
+  .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; width: 100%; }
+
+  .card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 22px 26px;
+  }
+  .card h3 {
+    font-size: 15px; font-weight: 700; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .card p, .card li {
+    font-size: 15px; color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+  }
+  .card ul { list-style: none; padding: 0; }
+  .card ul li::before { content: '→ '; color: var(--accent); }
+
+  .person-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 28px;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; gap: 12px;
+  }
+  .person-card .avatar {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--primary2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; font-weight: 700; color: #fff;
+  }
+  .person-card .name { font-size: 18px; font-weight: 700; color: #fff; }
+  .person-card .role-badge {
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 20px; padding: 4px 14px;
+    font-size: 12px; font-weight: 600; color: #fff;
+    letter-spacing: 0.5px;
+  }
+  .person-card .tasks {
+    font-size: 13px; color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+  }
+
+  .task-row {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px; padding: 14px 18px; width: 100%;
+    margin-bottom: 10px;
+  }
+  .task-row .tnum {
+    width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: #fff;
+  }
+  .task-row .tbody { flex: 1; }
+  .task-row .tbody strong { font-size: 14px; color: #fff; display: block; margin-bottom: 3px; }
+  .task-row .tbody span { font-size: 12px; color: rgba(255,255,255,0.45); }
+  .task-row .exec {
+    font-size: 11px; color: var(--accent);
+    background: rgba(232,98,26,0.12);
+    border-radius: 6px; padding: 3px 8px;
+    white-space: nowrap; align-self: flex-start; margin-top: 2px;
+  }
+
+  .req-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 12px 16px;
+    border-left: 3px solid var(--accent);
+    background: rgba(255,255,255,0.03);
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 9px;
+  }
+  .req-item .dot { color: var(--accent); font-weight: 700; }
+  .req-item p { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.5; }
+
+  .tech-chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px; padding: 8px 14px;
+    font-size: 13px; color: rgba(255,255,255,0.85);
+    margin: 4px;
+  }
+  .tech-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .tech-chip.alt .dot { background: rgba(255,255,255,0.3); }
+  .tech-chip.alt { opacity: 0.6; }
+
+  .screen-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px; padding: 14px 18px;
+    margin-bottom: 10px;
+  }
+  .screen-item strong { font-size: 14px; color: var(--accent); }
+  .screen-item p { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 4px; line-height: 1.5; }
+
+  .entity-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,123,53,0.25);
+    border-radius: 12px; padding: 16px 18px;
+  }
+  .entity-box .ename {
+    font-size: 15px; font-weight: 700; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .entity-box .efields {
+    font-size: 12px; color: rgba(255,255,255,0.55);
+    font-family: 'Courier New', monospace; line-height: 1.8;
+  }
+  .entity-box .efields .pk { color: #f0c040; }
+  .entity-box .efields .fk { color: #7ab8f5; }
+
+  /* Navigation */
+  .nav {
+    position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 16px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 40px; padding: 10px 20px;
+    backdrop-filter: blur(10px);
+  }
+  .nav button {
+    background: none; border: none; cursor: pointer;
+    color: rgba(255,255,255,0.6); font-size: 20px;
+    padding: 4px 10px; border-radius: 8px; transition: all 0.2s;
+  }
+  .nav button:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .nav .counter { font-size: 13px; color: rgba(255,255,255,0.4); min-width: 40px; text-align: center; }
+  .nav .dots { display: flex; gap: 6px; align-items: center; }
+  .nav .dots span {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: rgba(255,255,255,0.2); cursor: pointer; transition: all 0.2s;
+  }
+  .nav .dots span.on { background: var(--accent); width: 20px; border-radius: 4px; }
+
+  .full-width { width: 100%; }
+  .mt8 { margin-top: 8px; }
+
+  .label-section {
+    font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.25);
+    text-transform: uppercase; letter-spacing: 2px;
+    margin-bottom: 10px; margin-top: 4px;
+  }
+
+  /* ---- ER Diagram ---- */
+  #er-wrap {
+    position: relative;
+    width: 100%; flex: 1;
+    margin-top: -8px;
+  }
+  .slide-7 { padding-bottom: 50px; }
+  .slide-7 #er-wrap { height: calc(100vh - 130px); }
+
+  .er-box {
+    position: absolute;
+    background: rgba(20,20,40,0.92);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    overflow: hidden;
+    min-width: 160px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+    z-index: 2;
+  }
+  .er-title {
+    padding: 7px 12px;
+    font-size: 13px; font-weight: 700; color: #fff;
+    display: flex; align-items: center; gap: 6px;
+    letter-spacing: 0.5px;
+  }
+  .er-icon { font-size: 14px; }
+  .er-row {
+    padding: 4px 12px;
+    font-size: 12px; color: rgba(255,255,255,0.75);
+    font-family: 'Courier New', monospace;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .er-row.pk  { color: #f0c040; font-weight: 700; }
+  .er-row.fk  { color: #7ab8f5; }
+  .er-row.muted { color: rgba(255,255,255,0.35); }
+  .er-badge {
+    margin: 6px 12px 8px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 6px; padding: 3px 10px;
+    font-size: 11px; font-weight: 700;
+    color: rgba(255,255,255,0.5);
+    display: inline-block; letter-spacing: 2px;
+  }
+
+  #er-legend {
+    position: absolute; bottom: 0; right: 0;
+    display: flex; gap: 16px; align-items: center;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px; padding: 6px 14px;
+    font-size: 12px; color: rgba(255,255,255,0.5);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-line { display: inline-block; width: 24px; height: 2px; border-radius: 2px; }
+  .pk-ex { color: #f0c040; }
+  .fk-ex { color: #7ab8f5; }
+</style>
+</head>
+<body>
+
+<div class="slideshow">
+
+  <!-- ===== СЛАЙД 1: Название проекта ===== -->
+  <div class="slide slide-1 active" id="s1">
+    <div class="s1-logo">K</div>
+    <div class="s1-title">Kairos <span>Travel</span></div>
+    <div class="s1-sub">Веб-приложение для бронирования туров туристического агентства</div>
+    <div class="s1-tag">Учебная практика · Группа 02262 · ИМИТ ИГУ · 2025</div>
+  </div>
+
+  <!-- ===== СЛАЙД 2: Команда ===== -->
+  <div class="slide slide-2" id="s2">
+    <div class="slide-num">2 / 7</div>
+    <div class="slide-header"><div class="bar"></div><h2>Команда</h2></div>
+    <div class="cols full-width">
+      <div class="person-card">
+        <div class="avatar">К</div>
+        <div class="name">Ковальчук Никита</div>
+        <div class="role-badge">★ Руководитель</div>
+        <div class="tasks">
+          Проектирование базы данных<br>
+          Модели ORM (SQLAlchemy)<br>
+          Система аутентификации<br>
+          REST API
+        </div>
+      </div>
+      <div class="person-card">
+        <div class="avatar">Р</div>
+        <div class="name">Радаев Никита</div>
+        <div class="role-badge" style="background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.7);">Разработчик</div>
+        <div class="tasks">
+          Маршруты приложения (Blueprints)<br>
+          HTML-шаблоны и Jinja2<br>
+          Интерфейс (Bootstrap 4 + CSS)<br>
+          Панель администратора
+        </div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:rgba(255,255,255,0.3);margin-top:20px;">
+      * Руководитель отвечает своей итоговой оценкой за успешное завершение проекта
+    </p>
+  </div>
+
+  <!-- ===== СЛАЙД 3: Задачи ===== -->
+  <div class="slide slide-3" id="s3">
+    <div class="slide-num">3 / 7</div>
+    <div class="slide-header"><div class="bar"></div><h2>Задачи проекта</h2></div>
+    <div style="width:100%;">
+      <div class="task-row">
+        <div class="tnum">1</div>
+        <div class="tbody">
+          <strong>Спроектировать структуру базы данных</strong>
+          <span>Разработать ER-схему: сущности User, Tour, Category, Booking, Review с атрибутами и связями</span>
+        </div>
+        <div class="exec">Ковальчук Н.</div>
+      </div>
+      <div class="task-row">
+        <div class="tnum">2</div>
+        <div class="tbody">
+          <strong>Реализовать модели ORM и инициализацию БД</strong>
+          <span>Создать модели SQLAlchemy, скрипт наполнения тестовыми данными (seed.py)</span>
+        </div>
+        <div class="exec">Ковальчук Н.</div>
+      </div>
+      <div class="task-row">
+        <div class="tnum">3</div>
+        <div class="tbody">
+          <strong>Разработать систему аутентификации и авторизации</strong>
+          <span>Регистрация, вход, хеширование паролей, роли user/admin, декоратор admin_required</span>
+        </div>
+        <div class="exec">Ковальчук Н.</div>
+      </div>
+      <div class="task-row">
+        <div class="tnum">4</div>
+        <div class="tbody">
+          <strong>Реализовать REST API</strong>
+          <span>9 эндпоинтов с методами GET/POST/PUT/DELETE, JSON-ответы, коды ошибок</span>
+        </div>
+        <div class="exec">Ковальчук Н.</div>
+      </div>
+      <div class="task-row">
+        <div class="tnum">5</div>
+        <div class="tbody">
+          <strong>Разработать маршруты и бизнес-логику приложения</strong>
+          <span>Blueprint-модули: каталог туров, бронирования, избранное, формы WTForms + CSRF</span>
+        </div>
+        <div class="exec">Радаев Н.</div>
+      </div>
+      <div class="task-row">
+        <div class="tnum">6</div>
+        <div class="tbody">
+          <strong>Сверстать пользовательский интерфейс</strong>
+          <span>22 HTML-шаблона на Jinja2 + Bootstrap 4, адаптивная вёрстка, наследование base.html</span>
+        </div>
+        <div class="exec">Радаев Н.</div>
+      </div>
+      <div class="task-row">
+        <div class="tnum">7</div>
+        <div class="tbody">
+          <strong>Реализовать панель администратора</strong>
+          <span>CRUD туров, управление статусами бронирований, дашборд со статистикой</span>
+        </div>
+        <div class="exec">Радаев Н.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== СЛАЙД 4: Требования ===== -->
+  <div class="slide slide-4" id="s4">
+    <div class="slide-num">4 / 7</div>
+    <div class="slide-header"><div class="bar"></div><h2>Требования к проекту</h2></div>
+    <div class="cols full-width">
+      <div>
+        <div class="label-section">Для пользователей</div>
+        <div class="req-item"><span class="dot">✦</span><p>Просмотр каталога туров с фильтрацией по категориям</p></div>
+        <div class="req-item"><span class="dot">✦</span><p>Страница детального просмотра тура с описанием и отзывами</p></div>
+        <div class="req-item"><span class="dot">✦</span><p>Регистрация и вход с валидацией email и уникальности</p></div>
+        <div class="req-item"><span class="dot">✦</span><p>Оформление бронирования с расчётом итоговой стоимости</p></div>
+        <div class="req-item"><span class="dot">✦</span><p>Личный кабинет: история бронирований и список избранного</p></div>
+        <div class="req-item"><span class="dot">✦</span><p>Добавление и удаление туров из избранного</p></div>
+        <div class="req-item"><span class="dot">✦</span><p>Написание отзыва с оценкой (один отзыв на тур)</p></div>
+      </div>
+      <div>
+        <div class="label-section">Для администратора и системы</div>
+        <div class="req-item"><span class="dot">✦</span><p>Панель управления: CRUD-операции с турами и категориями</p></div>
+        <div class="req-item"><span class="dot">✦</span><p>Управление статусами бронирований (подтвердить / отменить)</p></div>
+        <div class="req-item"><span class="dot">✦</span><p>REST API с поддержкой JSON для всех ключевых сущностей</p></div>
+        <div class="req-item"><span class="dot">✦</span><p>Хранение паролей исключительно в хешированном виде</p></div>
+        <div class="req-item"><span class="dot">✦</span><p>Защита форм от CSRF-атак</p></div>
+        <div class="req-item"><span class="dot">✦</span><p>Разграничение доступа по ролям (пользователь / администратор)</p></div>
+        <div class="req-item"><span class="dot">✦</span><p>Адаптивный интерфейс для мобильных устройств</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== СЛАЙД 5: Технологии ===== -->
+  <div class="slide slide-5" id="s5">
+    <div class="slide-num">5 / 7</div>
+    <div class="slide-header"><div class="bar"></div><h2>Технологии разработки</h2></div>
+    <div style="width:100%;">
+      <div class="label-section">Основные технологии</div>
+      <div style="margin-bottom:20px;">
+        <span class="tech-chip"><span class="dot"></span>Python 3.11</span>
+        <span class="tech-chip"><span class="dot"></span>Flask 3.0 (веб-фреймворк)</span>
+        <span class="tech-chip"><span class="dot"></span>SQLAlchemy 2.0 (ORM)</span>
+        <span class="tech-chip"><span class="dot"></span>SQLite (СУБД)</span>
+        <span class="tech-chip"><span class="dot"></span>Flask-Login (аутентификация)</span>
+        <span class="tech-chip"><span class="dot"></span>Flask-WTF + WTForms (формы и CSRF)</span>
+        <span class="tech-chip"><span class="dot"></span>Jinja2 (шаблонизатор)</span>
+        <span class="tech-chip"><span class="dot"></span>Bootstrap 4 (CSS-фреймворк)</span>
+        <span class="tech-chip"><span class="dot"></span>Werkzeug (хеширование паролей)</span>
+      </div>
+      <div class="label-section">Альтернативные библиотеки (рассматривались)</div>
+      <div>
+        <span class="tech-chip alt"><span class="dot"></span>Django (полноценный фреймворк вместо Flask)</span>
+        <span class="tech-chip alt"><span class="dot"></span>FastAPI (современный async-фреймворк)</span>
+        <span class="tech-chip alt"><span class="dot"></span>PostgreSQL / MySQL (вместо SQLite)</span>
+        <span class="tech-chip alt"><span class="dot"></span>Flask-Migrate / Alembic (миграции БД)</span>
+        <span class="tech-chip alt"><span class="dot"></span>Tailwind CSS (вместо Bootstrap 4)</span>
+        <span class="tech-chip alt"><span class="dot"></span>Peewee ORM (лёгкая альтернатива SQLAlchemy)</span>
+      </div>
+      <div class="label-section mt8">Инструменты разработки</div>
+      <div>
+        <span class="tech-chip"><span class="dot"></span>VS Code</span>
+        <span class="tech-chip"><span class="dot"></span>pip + venv</span>
+        <span class="tech-chip"><span class="dot"></span>Git</span>
+        <span class="tech-chip"><span class="dot"></span>Postman (тестирование API)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== СЛАЙД 6: Пользовательский интерфейс ===== -->
+  <div class="slide slide-6" id="s6">
+    <div class="slide-num">6 / 7</div>
+    <div class="slide-header"><div class="bar"></div><h2>Пользовательский интерфейс</h2></div>
+    <div class="cols full-width">
+      <div>
+        <div class="label-section">Публичные страницы</div>
+        <div class="screen-item">
+          <strong>Главная страница</strong>
+          <p>Hero-секция с фоновым видео, блок «горящих» туров, преимущества агентства, отзывы клиентов</p>
+        </div>
+        <div class="screen-item">
+          <strong>Каталог туров</strong>
+          <p>Карточки туров с фильтрацией по категориям, цена, количество ночей, бейдж «горящий»</p>
+        </div>
+        <div class="screen-item">
+          <strong>Страница тура</strong>
+          <p>Подробное описание, галерея, блок бронирования, средний рейтинг, список отзывов</p>
+        </div>
+        <div class="screen-item">
+          <strong>Вход / Регистрация</strong>
+          <p>Белые карточки Bootstrap, валидация в реальном времени, CSRF-токен скрытым полем</p>
+        </div>
+      </div>
+      <div>
+        <div class="label-section">Приватные страницы</div>
+        <div class="screen-item">
+          <strong>Личный кабинет</strong>
+          <p>Аватар-баннер, вкладки «Бронирования» / «Избранное», 4 карточки статистики, управление заявками</p>
+        </div>
+        <div class="screen-item">
+          <strong>Панель администратора</strong>
+          <p>Дашборд с показателями, таблица туров (CRUD), таблица бронирований с кнопками статуса</p>
+        </div>
+        <div class="screen-item">
+          <strong>Страницы ошибок</strong>
+          <p>Кастомные страницы 404, 403, 500 в едином стиле с навигацией домой</p>
+        </div>
+        <div class="screen-item">
+          <strong>Единый базовый шаблон</strong>
+          <p>Навигация, футер, flash-сообщения, прелоадер — наследуются всеми 22 шаблонами через Jinja2</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== СЛАЙД 7: Идеи и наработки — ER-диаграмма ===== -->
+  <div class="slide slide-7" id="s7">
+    <div class="slide-num">7 / 7</div>
+    <div class="slide-header"><div class="bar"></div><h2>Структура базы данных</h2></div>
+
+    <div id="er-wrap">
+      <!-- SVG линии связей -->
+      <svg id="er-svg" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;">
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="rgba(255,123,53,0.7)"/>
+          </marker>
+          <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="rgba(122,184,245,0.8)"/>
+          </marker>
+          <marker id="arr-green" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="rgba(80,220,150,0.7)"/>
+          </marker>
+          <marker id="arr-fav" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="rgba(220,180,255,0.8)"/>
+          </marker>
+        </defs>
+      </svg>
+
+      <!-- USER -->
+      <div class="er-box" id="eb-user" style="left:2%;top:15%;">
+        <div class="er-title" style="background:linear-gradient(90deg,#e8621a,#ff9f45);">
+          <span class="er-icon">👤</span> User
+        </div>
+        <div class="er-row pk">🔑 id</div>
+        <div class="er-row">username</div>
+        <div class="er-row">email</div>
+        <div class="er-row muted">password_hash</div>
+        <div class="er-row">role</div>
+        <div class="er-row muted">created_at</div>
+      </div>
+
+      <!-- CATEGORY -->
+      <div class="er-box" id="eb-cat" style="left:38%;top:2%;">
+        <div class="er-title" style="background:linear-gradient(90deg,#1a7a4a,#30c070);">
+          <span class="er-icon">🏷️</span> Category
+        </div>
+        <div class="er-row pk">🔑 id</div>
+        <div class="er-row">name</div>
+        <div class="er-row">slug</div>
+        <div class="er-row muted">icon</div>
+      </div>
+
+      <!-- TOUR -->
+      <div class="er-box" id="eb-tour" style="right:2%;top:15%;">
+        <div class="er-title" style="background:linear-gradient(90deg,#1a5fa8,#4fa8ff);">
+          <span class="er-icon">✈️</span> Tour
+        </div>
+        <div class="er-row pk">🔑 id</div>
+        <div class="er-row">title</div>
+        <div class="er-row">country / city</div>
+        <div class="er-row">price</div>
+        <div class="er-row">nights</div>
+        <div class="er-row muted">is_hot · discount</div>
+        <div class="er-row fk">🔗 category_id</div>
+      </div>
+
+      <!-- BOOKING -->
+      <div class="er-box" id="eb-book" style="left:30%;bottom:4%;">
+        <div class="er-title" style="background:linear-gradient(90deg,#8a2be2,#c060ff);">
+          <span class="er-icon">📋</span> Booking
+        </div>
+        <div class="er-row pk">🔑 id</div>
+        <div class="er-row fk">🔗 user_id</div>
+        <div class="er-row fk">🔗 tour_id</div>
+        <div class="er-row">people_count</div>
+        <div class="er-row">total_price</div>
+        <div class="er-row">status</div>
+      </div>
+
+      <!-- REVIEW -->
+      <div class="er-box" id="eb-rev" style="right:2%;bottom:4%;">
+        <div class="er-title" style="background:linear-gradient(90deg,#a85500,#f08000);">
+          <span class="er-icon">⭐</span> Review
+        </div>
+        <div class="er-row pk">🔑 id</div>
+        <div class="er-row fk">🔗 user_id</div>
+        <div class="er-row fk">🔗 tour_id</div>
+        <div class="er-row">rating (1–5)</div>
+        <div class="er-row muted">text · created_at</div>
+      </div>
+
+      <!-- FAVORITES (M:N) -->
+      <div class="er-box er-mn" id="eb-fav" style="left:2%;bottom:4%;">
+        <div class="er-title" style="background:linear-gradient(90deg,#6b4080,#bf7fff);">
+          <span class="er-icon">❤️</span> favorites
+        </div>
+        <div class="er-row fk">🔗 user_id</div>
+        <div class="er-row fk">🔗 tour_id</div>
+        <div class="er-badge">M : N</div>
+      </div>
+
+      <!-- Легенда -->
+      <div id="er-legend">
+        <div class="leg-item"><span class="leg-line" style="background:#ff7b35;"></span>1 → N</div>
+        <div class="leg-item"><span class="leg-line" style="background:#bf7fff;border-top:2px dashed #bf7fff;background:none;"></span>M : N</div>
+        <div class="leg-item pk-ex">🔑 PK</div>
+        <div class="leg-item fk-ex">🔗 FK</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Navigation -->
+<div class="nav">
+  <button onclick="goTo(current-1)">&#8592;</button>
+  <div class="dots" id="dots"></div>
+  <div class="counter" id="counter">1 / 7</div>
+  <button onclick="goTo(current+1)">&#8594;</button>
+</div>
+
+<script>
+  const total = 7;
+  let current = 0;
+
+  function buildDots() {
+    const d = document.getElementById('dots');
+    for (let i = 0; i < total; i++) {
+      const s = document.createElement('span');
+      s.onclick = () => goTo(i);
+      d.appendChild(s);
+    }
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') goTo(current+1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')  goTo(current-1);
+  });
+
+  buildDots();
+  goTo(0);
+
+  // ER Diagram arrows
+  function getCenter(el) {
+    const r = el.getBoundingClientRect();
+    const wr = document.getElementById('er-wrap').getBoundingClientRect();
+    return { x: r.left - wr.left + r.width/2, y: r.top - wr.top + r.height/2,
+             t: r.top - wr.top, b: r.bottom - wr.top,
+             l: r.left - wr.left, r: r.right - wr.left,
+             w: r.width, h: r.height };
+  }
+
+  function drawLine(svg, x1,y1,x2,y2, color, dashed, label, marker) {
+    const mx = (x1+x2)/2, my = (y1+y2)/2;
+    const dx = x2-x1, dy = y2-y1;
+    // curved path
+    const cx1 = x1 + dx*0.15, cy1 = y1 + dy*0.85;
+    const cx2 = x1 + dx*0.85, cy2 = y1 + dy*0.15;
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d', `M${x1},${y1} C${cx1},${cy1} ${cx2},${cy2} ${x2},${y2}`);
+    path.setAttribute('stroke', color);
+    path.setAttribute('stroke-width', '1.8');
+    path.setAttribute('fill', 'none');
+    path.setAttribute('opacity', '0.65');
+    if (dashed) path.setAttribute('stroke-dasharray', '5,4');
+    if (marker) path.setAttribute('marker-end', `url(#${marker})`);
+    svg.appendChild(path);
+
+    if (label) {
+      const t = document.createElementNS('http://www.w3.org/2000/svg','text');
+      t.setAttribute('x', mx); t.setAttribute('y', my - 5);
+      t.setAttribute('text-anchor','middle');
+      t.setAttribute('font-size','10'); t.setAttribute('fill', color);
+      t.setAttribute('opacity','0.85');
+      t.textContent = label;
+      svg.appendChild(t);
+    }
+  }
+
+  function edgePoint(box, target) {
+    // pick the closest edge midpoint toward target
+    const cx = box.l + box.w/2, cy = box.t + box.h/2;
+    const tx = target.l + target.w/2, ty = target.t + target.h/2;
+    const dx = tx - cx, dy = ty - cy;
+    if (Math.abs(dx) > Math.abs(dy)) {
+      return dx > 0
+        ? { x: box.r,      y: cy + dy*(box.w/2)/Math.abs(dx) }
+        : { x: box.l,      y: cy - dy*(box.w/2)/Math.abs(dx) };
+    } else {
+      return dy > 0
+        ? { x: cx + dx*(box.h/2)/Math.abs(dy), y: box.b }
+        : { x: cx - dx*(box.h/2)/Math.abs(dy), y: box.t };
+    }
+  }
+
+  function drawER() {
+    const svg = document.getElementById('er-svg');
+    // clear old lines
+    while (svg.children.length > 1) svg.removeChild(svg.lastChild);
+
+    const user = getCenter(document.getElementById('eb-user'));
+    const tour = getCenter(document.getElementById('eb-tour'));
+    const cat  = getCenter(document.getElementById('eb-cat'));
+    const book = getCenter(document.getElementById('eb-book'));
+    const rev  = getCenter(document.getElementById('eb-rev'));
+    const fav  = getCenter(document.getElementById('eb-fav'));
+
+    const links = [
+      // Category 1→N Tour (green)
+      [cat, tour, '#30c070', false, '1 : N', 'arr-green'],
+      // User 1→N Booking (orange)
+      [user, book, '#ff7b35', false, '1 : N', 'arr'],
+      // Tour 1→N Booking (blue)
+      [tour, book, '#4fa8ff', false, '1 : N', 'arr-blue'],
+      // User 1→N Review (orange)
+      [user, rev, '#ff7b35', false, '1 : N', 'arr'],
+      // Tour 1→N Review (blue)
+      [tour, rev, '#4fa8ff', false, '1 : N', 'arr-blue'],
+      // User M:N Tour via favorites (purple dashed)
+      [user, fav, '#bf7fff', true, null, null],
+      [fav, tour, '#bf7fff', true, 'M : N', 'arr-fav'],
+    ];
+
+    links.forEach(([a, b, color, dashed, label, marker]) => {
+      const p1 = edgePoint(a, b);
+      const p2 = edgePoint(b, a);
+      drawLine(svg, p1.x, p1.y, p2.x, p2.y, color, dashed, label, marker);
+    });
+  }
+
+  // Draw after slide 7 becomes visible
+  const origGoTo = goTo;
+  function goTo(n) {
+    if (n < 0 || n >= total) return;
+    document.querySelectorAll('.slide')[current].classList.remove('active');
+    current = n;
+    document.querySelectorAll('.slide')[current].classList.add('active');
+    document.getElementById('counter').textContent = (current+1) + ' / ' + total;
+    document.querySelectorAll('#dots span').forEach((s,i) => s.classList.toggle('on', i===current));
+    if (n === 6) setTimeout(drawER, 50);
+  }
+  window.addEventListener('resize', () => { if (current === 6) drawER(); });
+</script>
+</body>
+</html>

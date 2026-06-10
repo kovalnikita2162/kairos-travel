@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Kairos Travel — туристическое агентство. Горящие туры, подбор отдыха, визы и страховки.">
+  <title>{% block title %}Kairos Travel{% endblock %} | Туристическое агентство</title>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/fontawesome.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/owl.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/funsun.css') }}" rel="stylesheet">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/heroes/Frame 26 (1).png') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/heroes/Frame 26 (1).png') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<div id="preloader">
+  <img src="{{ url_for('static', filename='images/ICONkairos.png') }}" class="preloader-icon" alt="Kairos Travel">
+  <div class="preloader-dots"><div></div><div></div><div></div></div>
+</div>
+
+<header>
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid px-0">
+      <a class="navbar-brand" href="{{ url_for('main.index') }}">
+        <div class="logo-text">Kairos <span>Travel</span></div>
+      </a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">О нас</a>
+            <div class="dropdown-menu">
+              <a class="dropdown-item" href="{{ url_for('main.about') }}">О компании</a>
+              <a class="dropdown-item" href="{{ url_for('main.reviews') }}">Отзывы туристов</a>
+            </div>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">Виды отдыха</a>
+            <div class="dropdown-menu">
+              <a class="dropdown-item" href="{{ url_for('tours.hot') }}">Горящие туры</a>
+              <a class="dropdown-item" href="{{ url_for('tours.list_tours', category='family') }}">Отдых с детьми</a>
+              <a class="dropdown-item" href="{{ url_for('tours.list_tours', category='russia') }}">Отдых в России</a>
+              <a class="dropdown-item" href="{{ url_for('tours.list_tours') }}">Все направления</a>
+            </div>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">Наши услуги</a>
+            <div class="dropdown-menu">
+              <a class="dropdown-item" href="{{ url_for('tours.list_tours') }}">Подбор тура</a>
+              <a class="dropdown-item" href="{{ url_for('main.visa') }}">Оформление виз</a>
+              <a class="dropdown-item" href="{{ url_for('main.insurance') }}">Страхование</a>
+              <a class="dropdown-item" href="{{ url_for('main.corporate') }}">Корпоративный отдых</a>
+            </div>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">Клиентам</a>
+            <div class="dropdown-menu">
+              <a class="dropdown-item" href="{{ url_for('main.faq') }}">Частые вопросы</a>
+              <a class="dropdown-item" href="{{ url_for('main.contacts') }}">Контакты</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('main.contacts') }}">Офисы продаж</a>
+          </li>
+        </ul>
+        <div class="navbar-contacts">
+          <div>
+            <div class="nc-phone"><i class="fa fa-phone" style="margin-right:5px;"></i><a href="tel:+79990000000" style="color:inherit;">+7 (999) 000-00-00</a></div>
+            <div class="nc-hours">Пн–Сб: 10:00–20:00</div>
+          </div>
+          <div class="nc-icons">
+            {% if current_user.is_authenticated %}
+              <div class="dropdown" style="display:inline-block;">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown" style="color:inherit;text-decoration:none;">
+                  <i class="fa fa-user-circle" style="font-size:20px;margin-right:4px;"></i>{{ current_user.username }}
+                </a>
+                <div class="dropdown-menu dropdown-menu-right">
+                  <a class="dropdown-item" href="{{ url_for('auth.profile') }}"><i class="fa fa-user mr-2"></i>Профиль</a>
+                  {% if current_user.is_admin %}
+                  <a class="dropdown-item" href="{{ url_for('admin.dashboard') }}"><i class="fa fa-cog mr-2"></i>Панель управления</a>
+                  {% endif %}
+                  <div class="dropdown-divider"></div>
+                  <form method="post" action="{{ url_for('auth.logout') }}" class="m-0">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="dropdown-item text-danger"><i class="fa fa-sign-out mr-2"></i>Выйти</button>
+                  </form>
+                </div>
+              </div>
+            {% else %}
+              <a href="{{ url_for('auth.login') }}" title="Войти"><i class="fa fa-sign-in"></i></a>
+              <a href="{{ url_for('auth.register') }}" title="Регистрация"><i class="fa fa-user-plus"></i></a>
+            {% endif %}
+            <a href="#" title="ВКонтакте"><i class="fa fa-vk"></i></a>
+            <a href="#" title="Telegram"><i class="fa fa-paper-plane"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div style="position:relative;z-index:200;">
+      <div class="container" style="padding-top:12px;">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 col-md-6 mb-5">
+        <div class="footer-brand">
+          <div class="logo-text">Kairos <span>Travel</span></div>
+          <p>Туристическое агентство Kairos Travel — горящие туры, визы, страхование.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fa fa-vk"></i></a>
+            <a href="#"><i class="fa fa-paper-plane"></i></a>
+            <a href="#"><i class="fa fa-whatsapp"></i></a>
+            <a href="#"><i class="fa fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6 mb-5">
+        <h5>О нас</h5>
+        <ul class="footer-links">
+          <li><a href="{{ url_for('main.about') }}">О компании</a></li>
+          <li><a href="{{ url_for('main.reviews') }}">Отзывы</a></li>
+          <li><a href="{{ url_for('main.contacts') }}">Офисы продаж</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-6 mb-5">
+        <h5>Услуги</h5>
+        <ul class="footer-links">
+          <li><a href="{{ url_for('tours.list_tours') }}">Подбор тура</a></li>
+          <li><a href="{{ url_for('main.visa') }}">Визы</a></li>
+          <li><a href="{{ url_for('main.insurance') }}">Страхование</a></li>
+          <li><a href="{{ url_for('main.corporate') }}">Корпоративный</a></li>
+          <li><a href="{{ url_for('tours.hot') }}">Горящие туры</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-6 mb-5">
+        <h5>Клиентам</h5>
+        <ul class="footer-links">
+          <li><a href="{{ url_for('main.faq') }}">FAQ</a></li>
+          <li><a href="{{ url_for('main.contacts') }}">Контакты</a></li>
+          {% if current_user.is_authenticated %}
+          <li><a href="{{ url_for('auth.profile') }}">Мои бронирования</a></li>
+          {% else %}
+          <li><a href="{{ url_for('auth.login') }}">Войти</a></li>
+          <li><a href="{{ url_for('auth.register') }}">Регистрация</a></li>
+          {% endif %}
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-6 mb-5">
+        <h5>Контакты</h5>
+        <ul class="footer-contact-list">
+          <li><i class="fa fa-map-marker"></i><span>Иркутск, ул. Ленина, 1</span></li>
+          <li><i class="fa fa-phone"></i><span><a href="tel:+79990000000" style="color:inherit;">+7 (999) 000-00-00</a></span></li>
+          <li><i class="fa fa-envelope"></i><span><a href="mailto:info@kairos-travel.ru" style="color:inherit;">info@kairos-travel.ru</a></span></li>
+          <li><i class="fa fa-clock-o"></i><span>Пн–Сб: 10:00–20:00</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <p>© {{ now.year }} Kairos Travel. Все права защищены.</p>
+        </div>
+        <div class="col-md-6 text-md-right">
+          <p><a href="#">Политика конфиденциальности</a> &nbsp;|&nbsp; <a href="#">Пользовательское соглашение</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal fade" id="successModal" tabindex="-1" role="dialog" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-success">
+        <div class="modal-success-icon"><i class="fa fa-check"></i></div>
+        <h4>Заявка принята!</h4>
+        <p>Наш специалист свяжется с вами в ближайшее время. Обычно это занимает не более 15 минут.</p>
+        <button type="button" class="btn-primary-k mt-4" data-dismiss="modal">Хорошо</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='vendor/jquery/jquery.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/funsun.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

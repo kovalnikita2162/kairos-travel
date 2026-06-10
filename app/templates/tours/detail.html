@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% block title %}{{ tour.title }}{% endblock %}
+
+{% block content %}
+<div class="page-hero" style="background:url('{{ url_for('static', filename=tour.image_url) }}') center/cover no-repeat;position:relative;">
+  <div style="position:absolute;inset:0;background:rgba(10,20,40,.55);"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <h1>{{ tour.title }}</h1>
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">Главная</a></li><li class="breadcrumb-item"><a href="{{ url_for('tours.list_tours') }}">Туры</a></li><li class="breadcrumb-item active">{{ tour.title }}</li></ol></nav>
+  </div>
+</div>
+
+<section class="page-content">
+  <div class="container">
+    <div class="row">
+
+      <!-- Основное -->
+      <div class="col-lg-8">
+        <div class="mb-4 d-flex flex-wrap" style="gap:10px;">
+          <span class="badge badge-light border p-2"><i class="fa fa-map-marker mr-1" style="color:var(--primary);"></i>{{ tour.country }}, {{ tour.city }}</span>
+          <span class="badge badge-light border p-2"><i class="fa fa-moon-o mr-1" style="color:var(--primary);"></i>{{ tour.nights }} ночей</span>
+          <span class="badge badge-light border p-2"><i class="fa fa-tag mr-1" style="color:var(--primary);"></i>{{ tour.category.name }}</span>
+          {% if tour.is_hot %}<span class="badge-hot">🔥 Горящий</span>{% endif %}
+          {% if tour.avg_rating > 0 %}
+          <span class="badge badge-warning p-2">★ {{ tour.avg_rating }} ({{ tour.reviews_count }} отзывов)</span>
+          {% endif %}
+        </div>
+
+        {% if tour.description %}
+        <h5>Описание</h5>
+        <p style="line-height:1.8;color:#555;">{{ tour.description }}</p>
+        {% endif %}
+
+        {% if current_user.is_authenticated %}
+        <form method="post" action="{{ url_for('tours.toggle_favorite', tour_id=tour.id) }}" class="mb-4 mt-2">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-sm {% if is_favorite %}btn-warning{% else %}btn-outline-secondary{% endif %}">
+            <i class="fa {% if is_favorite %}fa-heart{% else %}fa-heart-o{% endif %} mr-1"></i>
+            {% if is_favorite %}В избранном{% else %}Добавить в избранное{% endif %}
+          </button>
+        </form>
+        {% endif %}
+
+        <!-- Отзывы -->
+        <hr>
+        <h5 class="mt-4">Отзывы <span class="text-muted" style="font-size:15px;">({{ reviews|length }})</span></h5>
+
+        {% if current_user.is_authenticated and not already_reviewed %}
+        <div class="card border-0 shadow-sm mb-4 mt-3">
+          <div class="card-body">
+            <h6>Оставить отзыв</h6>
+            <form method="post" action="{{ url_for('tours.add_review', tour_id=tour.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <div class="form-group">
+                <label>{{ review_form.rating.label.text }}</label>
+                {{ review_form.rating(class='form-control', style='max-width:180px;') }}
+              </div>
+              <div class="form-group">
+                <label>{{ review_form.text.label.text }}</label>
+                {{ review_form.text(class='form-control', rows=3, placeholder='Расскажите о вашем опыте...') }}
+                {% if review_form.text.errors %}<small class="text-danger">{{ review_form.text.errors[0] }}</small>{% endif %}
+              </div>
+              <button type="submit" class="btn-primary-k" style="padding:10px 24px;">Отправить</button>
+            </form>
+          </div>
+        </div>
+        {% elif current_user.is_authenticated and already_reviewed %}
+        <p class="text-muted"><i class="fa fa-check-circle mr-1" style="color:green;"></i>Вы уже оставили отзыв.</p>
+        {% else %}
+        <p><a href="{{ url_for('auth.login') }}">Войдите</a>, чтобы оставить отзыв.</p>
+        {% endif %}
+
+        {% for review in reviews %}
+        <div class="d-flex mb-3 p-3 rounded" style="background:#f8f9fa;">
+          <div class="mr-3" style="width:44px;height:44px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex-shrink:0;">{{ review.user.username[0].upper() }}</div>
+          <div>
+            <div class="d-flex align-items-center mb-1" style="gap:10px;">
+              <strong>{{ review.user.username }}</strong>
+              <span style="color:#f5a623;">{% for i in range(review.rating) %}★{% endfor %}{% for i in range(5 - review.rating) %}☆{% endfor %}</span>
+              <small class="text-muted">{{ review.created_at.strftime('%d.%m.%Y') }}</small>
+            </div>
+            <p class="mb-0" style="color:#555;">{{ review.text }}</p>
+          </div>
+        </div>
+        {% else %}
+        <p class="text-muted">Отзывов пока нет. Будьте первым!</p>
+        {% endfor %}
+      </div>
+
+      <!-- Блок бронирования -->
+      <div class="col-lg-4">
+        <div class="lead-form-card sticky-top" style="top:20px;">
+          <div class="mb-3">
+            {% if tour.discount %}
+            <div style="font-size:13px;color:#aaa;text-decoration:line-through;">
+              {{ '{:,}'.format(tour.price + tour.price * tour.discount // 100).replace(',', ' ') }} ₽
+            </div>
+            {% endif %}
+            <div style="font-size:30px;font-weight:700;color:var(--primary);">
+              {{ '{:,}'.format(tour.price).replace(',', ' ') }} ₽
+            </div>
+            <div style="font-size:13px;color:#aaa;">с человека / {{ tour.nights }} ночей</div>
+          </div>
+
+          {% if current_user.is_authenticated %}
+          <form method="post" action="{{ url_for('tours.book', tour_id=tour.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="form-group">
+              <label class="font-weight-bold">{{ booking_form.people_count.label.text }}</label>
+              {{ booking_form.people_count(class='form-control', value=1, min=1, max=20) }}
+              {% if booking_form.people_count.errors %}<small class="text-danger">{{ booking_form.people_count.errors[0] }}</small>{% endif %}
+            </div>
+            <button type="submit" class="btn-accent-k w-100" style="padding:14px;">Забронировать</button>
+          </form>
+          {% else %}
+          <a href="{{ url_for('auth.login', next=request.url) }}" class="btn-accent-k d-block text-center" style="padding:14px;">Войдите для бронирования</a>
+          {% endif %}
+
+          <hr>
+          <div style="font-size:13px;color:#777;">
+            <div class="d-flex align-items-center mb-2"><i class="fa fa-shield mr-2" style="color:var(--primary);"></i>Безопасная оплата</div>
+            <div class="d-flex align-items-center mb-2"><i class="fa fa-phone mr-2" style="color:var(--primary);"></i>Поддержка 24/7</div>
+            <div class="d-flex align-items-center"><i class="fa fa-certificate mr-2" style="color:var(--primary);"></i>Официальный оператор Fun&amp;Sun</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

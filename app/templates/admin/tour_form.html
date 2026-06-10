@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section style="padding:40px 0;background:#f8f9fa;min-height:80vh;">
+  <div class="container" style="max-width:700px;">
+    <div class="d-flex align-items-center mb-4">
+      <a href="{{ url_for('admin.tours') }}" class="btn btn-outline-secondary mr-3">← Назад</a>
+      <h2 class="mb-0">{{ title }}</h2>
+    </div>
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <form method="post" novalidate>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+          <div class="row">
+            <div class="col-md-8">
+              <div class="form-group">
+                {{ form.title.label(class='font-weight-bold') }}
+                {{ form.title(class='form-control' + (' is-invalid' if form.title.errors else '')) }}
+                {% for e in form.title.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                {{ form.category_id.label(class='font-weight-bold') }}
+                {{ form.category_id(class='form-control' + (' is-invalid' if form.category_id.errors else '')) }}
+                {% for e in form.category_id.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                {{ form.country.label(class='font-weight-bold') }}
+                {{ form.country(class='form-control' + (' is-invalid' if form.country.errors else '')) }}
+                {% for e in form.country.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                {{ form.city.label(class='font-weight-bold') }}
+                {{ form.city(class='form-control' + (' is-invalid' if form.city.errors else '')) }}
+                {% for e in form.city.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4">
+              <div class="form-group">
+                {{ form.price.label(class='font-weight-bold') }}
+                {{ form.price(class='form-control' + (' is-invalid' if form.price.errors else '')) }}
+                {% for e in form.price.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                {{ form.nights.label(class='font-weight-bold') }}
+                {{ form.nights(class='form-control' + (' is-invalid' if form.nights.errors else '')) }}
+                {% for e in form.nights.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                {{ form.discount.label(class='font-weight-bold') }}
+                {{ form.discount(class='form-control' + (' is-invalid' if form.discount.errors else '')) }}
+                {% for e in form.discount.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            {{ form.description.label(class='font-weight-bold') }}
+            {{ form.description(class='form-control', rows=4, placeholder='Описание тура...') }}
+          </div>
+
+          <div class="form-group">
+            {{ form.image_url.label(class='font-weight-bold') }}
+            {{ form.image_url(class='form-control', placeholder='images/product-1-720x480.jpg') }}
+            <small class="text-muted">Путь относительно папки static (например: images/product-1-720x480.jpg)</small>
+          </div>
+
+          <div class="form-group">
+            <div class="custom-control custom-switch">
+              {{ form.is_hot(class='custom-control-input') }}
+              <label class="custom-control-label font-weight-bold" for="{{ form.is_hot.id }}">
+                🔥 Горящий тур
+              </label>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between mt-4">
+            <a href="{{ url_for('admin.tours') }}" class="btn btn-outline-secondary">Отмена</a>
+            {{ form.submit(class='btn btn-primary px-5') }}
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Отзывы туристов | Kairos Travel{% endblock %}
+{% block content %}
+
+<div class="page-hero hero-reviews">
+  <div class="container">
+    <h1>Отзывы туристов</h1>
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">Главная</a></li><li class="breadcrumb-item"><a href="{{ url_for('main.about') }}">О нас</a></li><li class="breadcrumb-item active">Отзывы</li></ol></nav>
+  </div>
+</div>
+
+<section class="page-content">
+  <div class="container">
+
+    <!-- Отзывы из БД -->
+    {% if reviews %}
+    <div class="row">
+      {% for review in reviews %}
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="testimonial-card">
+          <div class="t-quote">"</div>
+          <div class="t-stars">{% for i in range(review.rating) %}★{% endfor %}{% for i in range(5 - review.rating) %}☆{% endfor %}</div>
+          <p>{{ review.text }}</p>
+          <div class="t-author">
+            <div class="t-avatar">{{ review.user.username[0].upper() }}</div>
+            <div>
+              <h5>{{ review.user.username }}</h5>
+              <span><a href="{{ url_for('tours.detail', tour_id=review.tour_id) }}" style="color:inherit;">{{ review.tour.title }}</a>, {{ review.created_at.strftime('%B %Y') }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+      <p class="text-muted">Отзывов пока нет. <a href="{{ url_for('tours.list_tours') }}">Забронируйте тур</a> и станьте первым!</p>
+    </div>
+    {% endif %}
+
+    <!-- Блок "Оставить отзыв" -->
+    <div class="info-box mt-3">
+      <p><strong>Хотите оставить отзыв?</strong> Мы будем рады вашей обратной связи! Оставьте отзыв на <a href="#" style="color:var(--primary);">Яндекс.Картах</a> или <a href="#" style="color:var(--primary);">2ГИС</a>. Ваше мнение помогает нам становиться лучше.</p>
+    </div>
+
+  </div>
+</section>
+
+<div class="cta-strip">
+  <div class="container">
+    <h2>Станьте нашим следующим довольным туристом!</h2>
+    <p>Оставьте заявку — и мы подберём идеальный тур именно для вас</p>
+    <a href="{{ url_for('tours.list_tours') }}" class="btn-accent-k">Подобрать тур</a>
+  </div>
+</div>
+
+{% endblock %}

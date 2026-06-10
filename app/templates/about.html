@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}О компании{% endblock %}
+{% block content %}
+<div class="page-hero hero-about">
+  <div class="container">
+    <h1>О компании</h1>
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">Главная</a></li><li class="breadcrumb-item active">О компании</li></ol></nav>
+  </div>
+</div>
+
+<section class="about-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-5 mb-5 mb-lg-0">
+        <div class="about-img-wrap">
+          <img src="{{ url_for('static', filename='images/about-1-570x350.jpg') }}" alt="Kairos Travel офис" class="about-img-main">
+          <div class="about-float-badge"><span class="num">9</span><span class="txt">лет на<br>рынке</span></div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="about-text">
+          <span class="section-tag">О компании</span>
+          <h2>Kairos Travel — <em>ваш надёжный</em> партнёр в путешествиях</h2>
+          <p>Kairos Travel — туристическое агентство. Помогаем подобрать тур под любой запрос: пляжный отдых, экскурсии, семейные поездки, корпоративный туризм.</p>
+          <ul class="about-checklist">
+            <li>Подбор тура под любой бюджет и запрос</li>
+            <li>Оформление виз и страховок</li>
+            <li>Работаем по договору — ваши деньги защищены</li>
+            <li>Поддержка менеджера до, во время и после поездки</li>
+          </ul>
+          <a href="{{ url_for('main.contacts') }}" class="btn-primary-k mt-3">Связаться с нами</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-content" style="background:#f4f6fa;">
+  <div class="container">
+    <div class="section-heading"><span class="section-tag">Преимущества</span><h2>Почему выбирают <em>нас</em></h2></div>
+    <div class="row">
+      <div class="col-md-4 mb-4"><div class="info-box text-center p-4"><i class="fa fa-certificate fa-2x mb-3" style="color:var(--primary);display:block;"></i><h5>Надёжное агентство</h5><p style="font-size:14px;color:#666;">Работаем по договору, ваши деньги защищены</p></div></div>
+      <div class="col-md-4 mb-4"><div class="info-box text-center p-4"><i class="fa fa-users fa-2x mb-3" style="color:var(--primary);display:block;"></i><h5>Опытная команда</h5><p style="font-size:14px;color:#666;">Менеджеры с 5+ лет опыта в туризме</p></div></div>
+      <div class="col-md-4 mb-4"><div class="info-box text-center p-4"><i class="fa fa-headphones fa-2x mb-3" style="color:var(--primary);display:block;"></i><h5>Поддержка 24/7</h5><p style="font-size:14px;color:#666;">Всегда на связи — до, во время и после поездки</p></div></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

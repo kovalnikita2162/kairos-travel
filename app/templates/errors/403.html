@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Доступ запрещён{% endblock %}
+{% block content %}
+<section style="padding:120px 0;text-align:center;">
+  <div class="container">
+    <div style="font-size:120px;font-weight:900;color:#e53935;line-height:1;">403</div>
+    <h2>Доступ запрещён</h2>
+    <p style="color:#777;margin-bottom:32px;">У вас недостаточно прав для просмотра этой страницы.</p>
+    <a href="{{ url_for('main.index') }}" class="btn-primary-k" style="padding:14px 32px;">На главную</a>
+  </div>
+</section>
+{% endblock %}
